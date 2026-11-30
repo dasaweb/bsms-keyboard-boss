@@ -2,14 +2,251 @@
 	(version 20250114)
 	(generator "eeschema")
 	(generator_version "9.0")
-	(uuid "4d6057d3-54ca-416d-9ea1-50496206828a")
+	(uuid "38612980-847e-5a61-833f-891a31418f38")
 	(paper "A3")
 	(title_block
 		(title "BSMS Keyboard Controller Rev 1")
-		(company "bsms-keyboard-boss")
-		(comment 1 "Ersatz fuer das alte Controllerboard Z4P2845C, Pico 2 W")
+		(rev "1")
+		(company "BSMS Keyboard Boss")
+		(comment 1 "Ersatz für das Controllerboard Z4P2845C, Pico 2 W")
+		(comment 2 "erzeugt von hardware/make_schematic.py")
 	)
 	(lib_symbols)
+	(text "BSMS Keyboard Controller Rev 1"
+		(exclude_from_sim no)
+		(at 30.48 20.32 0)
+		(effects
+			(font
+				(size 3.5 3.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "9726087b-5ecc-52de-aa08-2353b3eb47c3")
+	)
+	(text "Ersatz für das Controllerboard der Bruker-BSMS/2-Tastatur. Raspberry Pi Pico 2 W, 4 × 74HCT595,\nAkku 3S (3 × 18650), MIDI-DIN, Summer, Qwiic. Platine 168 × 109 mm, alle Bauteile bedrahtet (THT).\nSignalnamen: siehe PINOUT.md, Abschnitt „Zielplatine Rev 1“."
+		(exclude_from_sim no)
+		(at 30.48 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "c24df29a-3b84-53bc-bfc2-f5a04e5c4440")
+	)
+	(text "Anschluss Display-Board"
+		(exclude_from_sim no)
+		(at 43.18 64.77 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "cfdef968-86a6-5c1d-bdef-e28db143ea6c")
+	)
+	(text "Schieberegister 74HCT595"
+		(exclude_from_sim no)
+		(at 162.56 64.77 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "5866681f-4552-5e07-958d-0264d687a500")
+	)
+	(text "Pico 2 W und Extras"
+		(exclude_from_sim no)
+		(at 43.18 124.46 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "8a990a8d-2e66-59ef-bf8d-4fbce6c5b4e7")
+	)
+	(text "Versorgung und Akku"
+		(exclude_from_sim no)
+		(at 162.56 124.46 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "67507b84-f66d-5699-95e6-0593663ca993")
+	)
+	(sheet
+		(at 40 60)
+		(size 90 35)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "10d9ea19-1f00-583f-83ad-38f1ada6388d")
+		(property "Sheetname" "Stecker"
+			(at 40 59.2884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "stecker.kicad_sch"
+			(at 40 95.5884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bsms-controller"
+				(path "/38612980-847e-5a61-833f-891a31418f38"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 160 60)
+		(size 90 35)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1965491a-dd96-5406-86aa-bc28a6cedf2f")
+		(property "Sheetname" "Schieberegister"
+			(at 160 59.2884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "schieberegister.kicad_sch"
+			(at 160 95.5884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bsms-controller"
+				(path "/38612980-847e-5a61-833f-891a31418f38"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40 120)
+		(size 90 35)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "8ee258df-9cb9-55aa-8e30-7230df08f5d6")
+		(property "Sheetname" "Pico"
+			(at 40 119.2884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "pico.kicad_sch"
+			(at 40 155.5884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bsms-controller"
+				(path "/38612980-847e-5a61-833f-891a31418f38"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 160 120)
+		(size 90 35)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "52af38fb-7de6-5304-8cf2-4d4334d3d81b")
+		(property "Sheetname" "Versorgung"
+			(at 160 119.2884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "versorgung.kicad_sch"
+			(at 160 155.5884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bsms-controller"
+				(path "/38612980-847e-5a61-833f-891a31418f38"
+					(page "5")
+				)
+			)
+		)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")
