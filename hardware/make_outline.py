@@ -28,7 +28,7 @@ DSUB_LOCH = "MountingHole_2.2mm_M2"  # M3: Ø 2 mm gemessen (offen: wirklich 2 m
 MIDI_X = 93.0             # M4, Mitte des alten Tasters SW1, künftig MIDI-DIN
 AUSSCHNITT_B = 54.5       # M13, Breite des D-Sub-Ausschnitts (Höhe 14,6, Unterkante 8 über Platine)
 AKKU_TIEFE = 80.0 - 2.0   # M16 ab Rückwand minus Spalt M10 = ab Hinterkante der Platine
-AKKU_BREITE = 90.0        # M17 (offen: seitliche Lage, hier mittig angenommen)
+AKKU_BREITE = 90.0        # M17, mittig (Nutzer)
 RASTER = 2.54
 
 ORIGIN = (40.0, 20.0)     # Lage der linken hinteren Ecke auf dem Blatt
@@ -116,9 +116,9 @@ def main():
     rechteck(board, kommentar, (mitte - AUSSCHNITT_B / 2, 0), (mitte + AUSSCHNITT_B / 2, 6))
     text(board, kommentar, (mitte, 4.5), "Ausschnitt 54,5 x 14,6, 8 über Platine: USB-C, 12 V, Ein/Aus", 1.0)
 
-    # Marke: freier Raum für den Akku (Höhe 26 über der Platine, M11)
+    # Marke: freier Raum hinten (Höhe 26 über der Platine, M11)
     rechteck(board, kommentar, (mitte - AKKU_BREITE / 2, 0), (mitte + AKKU_BREITE / 2, AKKU_TIEFE))
-    text(board, kommentar, (mitte, AKKU_TIEFE - 3.0), "Akku-Zone 90 x 78, frei bis 26 über Platine (seitliche Lage offen)", 1.0)
+    text(board, kommentar, (mitte, AKKU_TIEFE - 3.0), "freier Raum 90 x 78, bis 26 über der Platine", 1.0)
 
     # Marke: J3 gewinkelt, bündig an der Vorderkante, mittig, Pin 1 rechts
     breite_feld = 31 * RASTER

@@ -33,38 +33,37 @@ PLACE = {
     "H1": (9.0, 86.5, 0), "H2": (100.0, 86.5, 0), "H3": (31.0, 9.5, 0), "H4": (78.0, 9.5, 0),
     # vorne: Wannenstecker, Öffnung nach vorn, Pin 1 rechts, mittig
     "J1": (93.87, 152.4, 270),
-    # Akku: 3 Halter quer, hinten
-    "BT1": (54.5, 23.0, 0), "BT2": (54.5, 45.0, 0), "BT3": (54.5, 67.0, 0),
-    # hinterer Streifen: Kabel zur Abdeckplatte (Lader, Schalter), Qwiic, MIDI
-    "J2": (12.0, 6.0, 90), "J6": (42.0, 6.5, 0), "J8": (55.0, 6.5, 0),
-    "J3": (86.0, 6.5, 0),
-    # rechts neben dem Akku: MIDI-Widerstände, BMS
-    "R16": (101.5, 15.0, 270), "R17": (105.0, 15.0, 270), "J5": (103.5, 32.0, 270),
-    # Encoder-Kabel links neben dem Akku
-    "J4": (5.0, 40.0, 270),
-    # Pico waagerecht, Antenne am linken Rand, USB rechts
-    "A1": (51.2, 100.33, 270),
-    # Versorgung rechts vorne
-    "D4": (60.0, 97.0, 0),
-    "U5": (84.0, 88.0, 0), "C9": (92.0, 92.0, 0), "C10": (92.0, 100.0, 0), "D1": (107.0, 92.0, 270),
-    "F1": (58.5, 110.0, 0), "C8": (69.0, 111.0, 0), "C11": (79.0, 111.0, 0),
-    # Summer
-    "BZ1": (95.5, 112.0, 0), "Q1": (88.0, 118.0, 0), "R20": (95.0, 121.0, 0),
+    # hinten Mitte: USB-C-Breakout auf Stiftleisten (Buchse zeigt nach hinten in den Ausschnitt)
+    "J9": (50.69, 22.0, 90),
+    "F1": (38.0, 30.0, 0), "C11": (50.0, 32.0, 0),
+    "R21": (8.0, 30.0, 0), "R22": (8.0, 34.0, 0), "C7": (8.0, 39.0, 0),
+    # Hochsetzer 12 V rechts hinten
+    "U6": (78.0, 28.0, 90), "C9": (72.0, 36.0, 0), "C8": (88.0, 36.0, 0),
+    # hinterer Streifen: Qwiic links, MIDI rechts
+    "J2": (12.0, 6.0, 90), "J3": (86.0, 6.5, 0),
+    "R16": (90.0, 15.0, 0), "R17": (90.0, 19.0, 0),
+    # Pico waagerecht, Antenne am linken Rand, Micro-USB rechts (bleibt frei)
+    "A1": (51.2, 52.33, 270),
+    # Drähte zu den Pico-Testpunkten (nahe dem USB-Ende), Tasten
+    "J10": (58.0, 50.0, 0), "SW1": (64.0, 58.0, 0), "SW2": (78.0, 58.0, 0),
+    # Encoder-Kabel links
+    "J4": (5.0, 95.0, 270),
+    # Summer rechts
+    "BZ1": (95.5, 112.0, 0), "Q1": (88.0, 118.0, 0), "R20": (95.0, 121.0, 0), "D1": (107.0, 96.0, 270),
     # Schieberegister vor dem Stecker
     "U1": (56.0, 128.5, 0), "U2": (67.0, 128.5, 0), "U3": (78.0, 128.5, 0), "U4": (89.0, 128.5, 0),
     "C3": (56.0, 124.0, 0), "C4": (67.0, 124.0, 0), "C5": (78.0, 124.0, 0), "C6": (89.0, 124.0, 0),
-    "TP4": (106.0, 128.0, 0), "TP5": (106.0, 132.0, 0),
+    "TP5": (106.0, 132.0, 0),
     "C1": (101.0, 135.0, 90), "C2": (101.5, 141.0, 0),
     # Testpads unbekannte Adern
     "TP1": (48.0, 136.0, 0), "TP2": (48.0, 141.0, 0), "TP3": (48.0, 146.0, 0),
 }
 # Widerstände/C7 links unter dem Pico im Raster (3 Spalten)
 _grid = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R18", "R19", "R13", "R14", "R15",
-         "R9", "R10", "R11", "R12", "R21", "R22", "C7"]
+         "R9", "R10", "R11", "R12"]
 for i, ref in enumerate(_grid):
     col, row = divmod(i, 7)
     PLACE[ref] = (3.0 + col * 14.5, 124.0 + row * 4.0, 0)
-PLACE["C7"] = (32.0, 148.0, 0)
 
 
 def mm(x, y):

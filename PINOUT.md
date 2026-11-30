@@ -334,7 +334,7 @@ Ersetzt das alte Controllerboard. Konzept und Begründung in `CLAUDE.md` unter �
 | GP22 | RCLK der eigenen 595 | – | Aus | |
 | GP26 | MIDI-OUT | DIN Pin 5 (über 10 Ω) | Aus | PIO-UART, 31 250 Bd; nicht 5-V-tolerant |
 | GP27 | /OE der eigenen 595 | – | Aus | 10 kΩ auf 3,3 V: beim Start alles hochohmig |
-| GP28 (ADC2) | Spannung SYS bzw. Akku | Teiler 100k/22k | Analog | 12,6 V → 2,27 V |
+| GP28 (ADC2) | Spannung +5V (USB) | Teiler 10k/15k | Analog | 5,25 V → 3,15 V |
 
 **Eigene 74HCT595-Kette** (4 Chips = 32 Bit, VCC 5 V). Die Reihenfolge der Bits wird beim Routing festgelegt:
 
@@ -346,13 +346,15 @@ Ersetzt das alte Controllerboard. Konzept und Begründung in `CLAUDE.md` unter �
 | Display-Adresse | 5 | A0–A4 = P24, P25, P27, P29, P31 |
 | Display-Steuerung | 6 | /CE DIS1 = P18, /CE DIS2 = P20, /WR = P54, /RD = P53, /FL = P22, /RST = P39 |
 | Summer (aktiv, über BC337) | 1 | – |
-| Reserve | 2 | – |
+| VS_EN (EN des Hochsetzers U6) | 1 | – |
+| Reserve | 1 | – (Testpad TP5) |
 
 - Zusätzlich je 10 kΩ nach 5 V an P28, P18, P20 und P54. Damit bleibt alles dunkel und kein Display angewählt, solange die eigenen 595 hochohmig sind.
 - Unbekannte Adern P02, P26 und P52 (TP1) gehen auf Testpads.
+- USB-Daten: USB-C-Breakout J9 → J10 → Drähte an Pico TP2 (D−), TP3 (D+), TP1 (GND); TP6 (BOOTSEL) an Taste SW2. RUN an Taste SW1.
 
-**Versorgung:**
-- P11/P13/P15 (TP3) = 5 V
-- P17/P19/P21/P23 (TP2) = VS = SYS (9–12,6 V)
+**Versorgung (ohne Akku, 2026-11-30):**
+- P11/P13/P15 (TP3) = +5V aus USB-C (VBUS über Polyfuse)
+- P17/P19/P21/P23 (TP2) = VS = 12 V vom Hochsetzer U6 (Pololu U3V40F12)
 - P01/03/05/07/09 (JU1) und P61–P64 (JU2) = GND
 - Encoder: Pin 4 = 5 V, Pin 1 = GND

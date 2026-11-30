@@ -21,7 +21,7 @@ Die **gesamte Bedienhardware läuft** am Arduino Mega mit der Demo-Firmware `ard
 | 2 × HDSP-2112 (16 Zeichen): Text, Umlaute, Pixel-Emojis, Animation, Helligkeit, Uhr | ✅ |
 | Optischer Drehregler S1-256-BM6 (1024 Schritte/Umdrehung) | ✅ |
 | USB-HID / MIDI | ⏳ geplant |
-| Eigene Platine (Pico 2 W, Akku, MIDI-DIN) | 🛠️ im Entwurf |
+| Eigene Platine (Pico 2 W, USB-C, MIDI-DIN) | 🛠️ im Entwurf |
 
 Dazu gibt es eine grafische Oberfläche (`tools/keyboard_gui.py`). Sie spiegelt Tasten, LEDs, Displays und den Drehregler in Echtzeit. Ein Mausklick wirkt wie ein Tastendruck, ein Klick auf eine Router-LED oder ein Bar-Segment schaltet es um, und über ein Eingabefeld lässt sich Text auf die Displays schicken.
 
@@ -202,8 +202,8 @@ Ziel ist ein kompaktes Gerät, das ins vorhandene Gehäuse passt. Es soll sich a
 - Das Board braucht **43 Leitungen**, der Pico 2 W hat **26 GPIO**. Deshalb liefern **4 × 74HCT595** auf der Platine 32 Ausgänge mit 5-V-Pegel. Sie sind zugleich Pegelwandler (3,3 V → 5 V) und Port-Erweiterung, und sie belegen nur 4 GPIO.
 - Direkt am Pico bleiben die Display-Daten (TTL-Eingänge, 3,3 V reichen), die Tasten-Spalten, die Direkttasten und der Encoder.
 - **Es muss der RP2350 sein** (Pico 2), nicht der RP2040. Laut Datenblatt vertragen seine GPIO0–25 bis 5,5 V, solange er versorgt ist. Die ADC-Pins GPIO26–29 vertragen das nicht.
-- **Akku:** 3 × 18650 in Reihe (3S, 9–12,6 V). Das passt direkt zur LED-Versorgung, das Original hatte 10,9 V. Geladen wird über USB-C mit einem fertigen Lademodul, dazu kommt ein BMS mit Balancer. Laufzeit typisch ca. 10 h.
-- **Extras:** MIDI-DIN-Ausgang (im Loch des alten Reset-Tasters), Summer, I²C/Qwiic-Anschluss für Sensoren, Messung der Akkuspannung.
+- **Versorgung:** eine USB-C-Buchse für Strom und Daten. 5 V für Logik und Displays, ein kleiner Hochsetzer macht 12 V für die LEDs (das Original hatte 10,9 V). Ein Akku war geplant, ist aber verworfen: Für ein kabelloses Gerät ist die Tastatur zu groß.
+- **Extras:** MIDI-DIN-Ausgang (im Loch des alten Reset-Tasters), Summer, I²C/Qwiic-Anschluss für Sensoren.
 - **Bauteile bedrahtet** (THT), von Hand lötbar.
 - Die Pin-Belegung steht in [`PINOUT.md`](PINOUT.md) unter „Zielplatine Rev 1“, die Begründungen in [`CLAUDE.md`](CLAUDE.md).
 
@@ -214,7 +214,7 @@ Ziel ist ein kompaktes Gerät, das ins vorhandene Gehäuse passt. Es soll sich a
 - Per MQTT-Discovery erscheinen alle Elemente automatisch in Home Assistant.
 
 **Nächste Schritte:**
-1. Schaltplan in KiCad (`hardware/bsms-controller/`). Kontur, Befestigungslöcher und die gemessenen Lagen von Stecker, Rückwand-Ausschnitt und Akku-Zone sind schon angelegt.
+1. Schaltplan und Grobplatzierung in KiCad sind fertig (`hardware/bsms-controller/`). Als Nächstes kommen die Leiterbahnen.
 2. Layout, Platine fertigen lassen, von Hand bestücken.
 3. Firmware `keys` auf den Pico portieren: USB-HID, USB-MIDI, MIDI-DIN, WLAN/MQTT.
 

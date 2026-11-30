@@ -1372,18 +1372,19 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:C"
+		(symbol "Switch:SW_Push"
 			(pin_numbers
 				(hide yes)
 			)
 			(pin_names
-				(offset 0.254)
+				(offset 1.016)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "C"
-				(at 0.635 2.54 0)
+			(property "Reference" "SW"
+				(at 1.27 2.54 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1391,17 +1392,16 @@
 					(justify left)
 				)
 			)
-			(property "Value" "C"
-				(at 0.635 -2.54 0)
+			(property "Value" "SW_Push"
+				(at 0 -1.524 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
 			(property "Footprint" ""
-				(at 0.9652 -3.81 0)
+				(at 0 5.08 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1410,6 +1410,15 @@
 				)
 			)
 			(property "Datasheet" "~"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Push button switch, generic, two pins"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1418,7 +1427,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Unpolarized capacitor"
+			(property "ki_keywords" "switch normally-open pushbutton push-button"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1427,32 +1436,12 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "cap capacitor"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "C_*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "C_0_1"
-				(polyline
-					(pts
-						(xy -2.032 0.762)
-						(xy 2.032 0.762)
-					)
+			(symbol "SW_Push_0_1"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
 					(stroke
-						(width 0.508)
+						(width 0)
 						(type default)
 					)
 					(fill
@@ -1461,23 +1450,45 @@
 				)
 				(polyline
 					(pts
-						(xy -2.032 -0.762)
-						(xy 2.032 -0.762)
+						(xy 0 1.27)
+						(xy 0 3.048)
 					)
 					(stroke
-						(width 0.508)
+						(width 0)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-			)
-			(symbol "C_1_1"
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 1.27)
+						(xy -2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(pin passive line
-					(at 0 3.81 270)
-					(length 2.794)
-					(name "~"
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1493,9 +1504,9 @@
 					)
 				)
 				(pin passive line
-					(at 0 -3.81 90)
-					(length 2.794)
-					(name "~"
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2264,7 +2275,7 @@
 		)
 		(uuid "d964c232-afcf-5c8a-8624-62abd1844166")
 	)
-	(text "Pico auf 2 × 20 Buchsenleisten. VSYS aus +5V; VBUS (USB) nicht verbunden.\nUSB nur für Daten/Flashen über die Micro-USB-Buchse des Pico (Einbau-Verlängerung auf USB-C).\nSteckt nur USB, speist der Pico über seine Diode VBUS→VSYS die +5V-Schiene (D4 sperrt zum Regler hin).\nGP0–25 sind 5-V-tolerant (nur bei versorgtem Pico), GP26–28 nicht."
+	(text "Pico auf 2 × 20 Buchsenleisten. VBUS und VSYS beide an +5V (USB ist die einzige Quelle).\nUSB-Daten kommen von der USB-C-Buchse J9 über J10 und drei kurze Drähte an die Testpunkte\nauf der Pico-Unterseite: TP2 = D−, TP3 = D+, TP1 = GND, TP6 = BOOTSEL. Die Micro-USB-Buchse des Pico bleibt frei\n(nie gleichzeitig mit J9 benutzen). GP0–25 sind 5-V-tolerant (nur bei versorgtem Pico), GP26–28 nicht."
 		(exclude_from_sim no)
 		(at 30.48 26.67 0)
 		(effects
@@ -2273,7 +2284,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "95b560f7-25f7-5a51-92da-b602786fa18f")
+		(uuid "9079ca6e-a9e4-5616-a164-19aa4062b262")
 	)
 	(symbol
 		(lib_id "MCU_Module:RaspberryPi_Pico")
@@ -2456,9 +2467,26 @@
 			)
 		)
 	)
-	(no_connect
-		(at 72.39 106.68)
-		(uuid "594463ce-93dd-5ca4-aa49-08d80dcdd3be")
+	(global_label "RUN"
+		(shape passive)
+		(at 72.39 106.68 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c1917cf7-7290-5ac9-8a78-1c0edc913fad")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 72.39 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(no_connect
 		(at 72.39 109.22)
@@ -2821,9 +2849,26 @@
 			)
 		)
 	)
-	(no_connect
-		(at 95.25 91.44)
-		(uuid "c9a07d09-90ca-535f-ad7b-d26b1a6a7141")
+	(global_label "+5V"
+		(shape passive)
+		(at 95.25 91.44 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8849caa3-088b-5895-a463-99091ed1a620")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 95.25 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(global_label "GND"
 		(shape passive)
@@ -3060,7 +3105,7 @@
 			)
 		)
 	)
-	(global_label "VBAT_SENSE"
+	(global_label "VBUS_SENSE"
 		(shape passive)
 		(at 118.11 147.32 0)
 		(fields_autoplaced yes)
@@ -3608,7 +3653,7 @@
 			)
 		)
 	)
-	(text "Spannung SYS bzw. Akku: 12,6 V → 2,27 V"
+	(text "Drähte zur Pico-Unterseite (TP2, TP3, TP6, TP1)\nund Tasten RESET / BOOT (nur zur Not)"
 		(exclude_from_sim no)
 		(at 160.02 124.46 0)
 		(effects
@@ -3617,35 +3662,35 @@
 			)
 			(justify left top)
 		)
-		(uuid "6317f366-b93d-5f2a-8189-01aa14a0f6b2")
+		(uuid "bea75003-e9ff-5ed3-a3c3-644a189619c5")
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 175.26 137.16 90)
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 175.26 147.32 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7fc43d3b-96f7-57cf-aa68-bcd3ab01369c")
-		(property "Reference" "R21"
-			(at 175.26 134.62 270)
+		(uuid "f12a8bd1-22c6-584a-bcc6-6bf4a58978de")
+		(property "Reference" "J10"
+			(at 175.26 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "100k"
-			(at 175.26 139.7 270)
+		(property "Value" "Pico-TP"
+			(at 175.26 154.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 175.26 138.938 270)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
+			(at 175.26 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3654,7 +3699,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 175.26 137.16 270)
+			(at 175.26 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3662,117 +3707,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 175.26 137.16 270)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f8ed5410-a6ec-5dc3-8085-53acee180573")
-		)
-		(pin "2"
-			(uuid "fc4a40b9-c7c6-5dc5-9961-933218447f92")
-		)
-		(instances
-			(project "bsms-controller"
-				(path "/38612980-847e-5a61-833f-891a31418f38/8ee258df-9cb9-55aa-8e30-7230df08f5d6"
-					(reference "R21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "SYS"
-		(shape passive)
-		(at 171.45 137.16 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "fcaa2fda-6e70-5a66-8a5b-7baa45d86499")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 171.45 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "VBAT_SENSE"
-		(shape passive)
-		(at 179.07 137.16 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "33be66f8-bccb-5272-b8a5-562932d73f82")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 179.07 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 175.26 144.78 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4ba7d450-3036-572e-8c90-b73c68091e48")
-		(property "Reference" "R22"
-			(at 175.26 142.24 270)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "22k"
-			(at 175.26 147.32 270)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 175.26 146.558 270)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 175.26 144.78 270)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 175.26 144.78 270)
+		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 175.26 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3781,23 +3717,29 @@
 			)
 		)
 		(pin "1"
-			(uuid "949a205a-e623-5b18-9dac-8e27bb21c85b")
+			(uuid "afd7444a-dbbf-5f2b-9f1f-99cd72cbd9da")
 		)
 		(pin "2"
-			(uuid "d7b23e2e-3cab-55fc-89fc-053b2d02daff")
+			(uuid "f5bb13a4-d2bd-5d21-9aa1-62ccda1107e9")
+		)
+		(pin "3"
+			(uuid "05245222-35d6-5ca2-b071-8c7ba59c6373")
+		)
+		(pin "4"
+			(uuid "65770fd4-2f2c-5568-92e4-6815ded2be72")
 		)
 		(instances
 			(project "bsms-controller"
 				(path "/38612980-847e-5a61-833f-891a31418f38/8ee258df-9cb9-55aa-8e30-7230df08f5d6"
-					(reference "R22")
+					(reference "J10")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(global_label "VBAT_SENSE"
+	(global_label "USB_DM"
 		(shape passive)
-		(at 171.45 144.78 180)
+		(at 170.18 144.78 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3805,9 +3747,51 @@
 			)
 			(justify right)
 		)
-		(uuid "a291507e-e8ea-597a-a1cd-3f2c82d51284")
+		(uuid "9ccd0810-5cd1-5529-b96f-3607e598e6db")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 171.45 144.78 0)
+			(at 170.18 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "USB_DP"
+		(shape passive)
+		(at 170.18 147.32 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6ac5afc8-46d4-575a-8e5c-df39b230bd54")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 170.18 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "BOOTSEL"
+		(shape passive)
+		(at 170.18 149.86 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8a2404bd-9d33-5762-81ab-8e3080382652")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 170.18 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3818,17 +3802,17 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 179.07 144.78 0)
+		(at 170.18 152.4 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "83564ec1-7b64-5e95-8172-93d74480b888")
+		(uuid "362416bd-5a71-56ee-bccf-c86223e0f15f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 179.07 144.78 0)
+			(at 170.18 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3838,34 +3822,32 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 204.47 142.24 0)
+		(lib_id "Switch:SW_Push")
+		(at 204.47 139.7 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "11bcbb3f-5bcb-5501-b098-da026e21a449")
-		(property "Reference" "C7"
-			(at 207.01 140.97 0)
+		(uuid "d311216b-83bc-5d0c-a684-a0776d77e7c1")
+		(property "Reference" "SW1"
+			(at 205.74 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "100n"
-			(at 207.01 143.51 0)
+		(property "Value" "RESET"
+			(at 204.47 141.224 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
-			(at 205.4352 146.05 0)
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
+			(at 204.47 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3874,7 +3856,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 204.47 142.24 0)
+			(at 204.47 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3882,8 +3864,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
-			(at 204.47 142.24 0)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 204.47 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3892,33 +3874,33 @@
 			)
 		)
 		(pin "1"
-			(uuid "66e87a93-8f29-5713-b706-bb65e9d71cce")
+			(uuid "f67e2261-193a-503c-9ca7-3cdf1a3c2633")
 		)
 		(pin "2"
-			(uuid "802b8c6e-ab2b-5582-948f-feb7e06f9e3c")
+			(uuid "61097848-c330-50da-9217-a41b20871dfa")
 		)
 		(instances
 			(project "bsms-controller"
 				(path "/38612980-847e-5a61-833f-891a31418f38/8ee258df-9cb9-55aa-8e30-7230df08f5d6"
-					(reference "C7")
+					(reference "SW1")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(global_label "VBAT_SENSE"
+	(global_label "RUN"
 		(shape passive)
-		(at 204.47 138.43 90)
+		(at 199.39 139.7 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "ca04bffe-0036-50e7-a986-903269f097d9")
+		(uuid "60df79ca-b59d-5467-9881-d686deaef910")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 204.47 138.43 0)
+			(at 199.39 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3929,7 +3911,95 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 204.47 146.05 270)
+		(at 209.55 139.7 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "db5696ee-b529-5ff5-9140-db32cf8f3b18")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 209.55 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 204.47 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a7f32cb3-48b1-5bc5-a532-661784d73e60")
+		(property "Reference" "SW2"
+			(at 205.74 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BOOT"
+			(at 204.47 153.924 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
+			(at 204.47 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 204.47 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 204.47 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5f8da60a-d2af-5756-88e4-4a272579c78c")
+		)
+		(pin "2"
+			(uuid "b2799c19-de4b-591d-80e0-8775d1e59758")
+		)
+		(instances
+			(project "bsms-controller"
+				(path "/38612980-847e-5a61-833f-891a31418f38/8ee258df-9cb9-55aa-8e30-7230df08f5d6"
+					(reference "SW2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "BOOTSEL"
+		(shape passive)
+		(at 199.39 152.4 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3937,9 +4007,30 @@
 			)
 			(justify right)
 		)
-		(uuid "ed60187e-34d4-52b1-b862-3441b47101af")
+		(uuid "de4b8f62-3e8e-532c-87c9-0eb231ab154e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 204.47 146.05 0)
+			(at 199.39 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 209.55 152.4 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c24394ef-8a4c-5ccc-98e4-d2234362b4a9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 209.55 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)

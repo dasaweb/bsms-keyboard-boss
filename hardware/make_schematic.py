@@ -38,14 +38,12 @@ FP_C = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 FP_CP8 = "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
 FP_CP6 = "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
 FP_CP5 = "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
-FP_D5822 = "Diode_THT:D_DO-201AD_P15.24mm_Horizontal"
 FP_D4148 = "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
 FP_DIP16 = "Package_DIP:DIP-16_W7.62mm_Socket"
 FP_PICO = "Module:RaspberryPi_Pico_Common_THT"
 FP_J1 = "Connector_IDC:IDC-Header_2x32_P2.54mm_Latch_Horizontal"
 FP_TP = "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
 FP_HDR4 = "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
-FP_BAT = "Battery:BatteryHolder_Keystone_1042_1x18650"
 FP_FUSE = "Fuse:Fuse_Bourns_MF-RG300"
 FP_BZ = "Buzzer_Beeper:Buzzer_12x9.5RM7.6"
 FP_TO92 = "Package_TO_SOT_THT:TO-92_Inline"
@@ -211,7 +209,7 @@ def C(sh, ref, val, x, y, plus, minus, fp=FP_C, pol=False):
 J1_NETS = {
     1: "GND", 2: "P02", 3: "GND", 4: "ROW7", 5: "GND", 6: "ROW6", 7: "GND", 8: "ROW5",
     9: "GND", 10: "ROW4", 11: "+5V", 12: "ROW3", 13: "+5V", 14: "ROW2", 15: "+5V", 16: "ROW1",
-    17: "SYS", 18: "CE1", 19: "SYS", 20: "CE2", 21: "SYS", 22: "FL", 23: "SYS", 24: "A0",
+    17: "VS", 18: "CE1", 19: "VS", 20: "CE2", 21: "VS", 22: "FL", 23: "VS", 24: "A0",
     25: "A1", 26: "P26", 27: "A2", 28: "CH_OE", 29: "A3", 30: "D7", 31: "A4", 32: "D6",
     33: "D5", 34: "D4", 35: "D3", 36: "D2", 37: "D1", 38: "D0", 39: "RST", 40: "KCOL6",
     41: "KCOL5", 42: "KCOL4", 43: "KCOL3", 44: "KCOL2", 45: "KCOL1", 46: "LBUS1", 47: "LBUS2",
@@ -225,7 +223,7 @@ def sheet_stecker(sh):
     sh.text("Anschluss Display-Board (Flachbandkabel, P01–P64)", 30, 20, 2.5, True)
     sh.text("J1 = gewinkelter 2×32-Wannenstecker mit Auswurfhebeln, bündig an der Vorderkante, mittig.\n"
             "Pin 1 (P01, rote Ader) rechts. Pin n = Ader Pn, siehe PINOUT.md.\n"
-            "SYS = LED-Versorgung VS (TP2), 9–12,6 V. +5V = Logik und Displays (TP3).\n"
+            "VS = LED-Versorgung (TP2), 12 V vom Hochsetzer. +5V = Logik und Displays (TP3), aus USB.\n"
             "JU1 (P01–P09 ungerade) und JU2 (P61–P64) liegen beide auf GND.", 30, 27)
     sh.part("J1", "Connector_Generic:Conn_02x32_Odd_Even", "Display-Board 2x32", FP_J1, 110, 130, 0,
             {str(n): net for n, net in J1_NETS.items()})
@@ -246,7 +244,7 @@ def sheet_stecker(sh):
 
     sh.text("Abblockung am Stecker", 290, 150)
     C(sh, "C1", "100n", 300, 165, "+5V", "GND")
-    C(sh, "C2", "220µ/25V", 320, 165, "SYS", "GND", FP_CP8, pol=True)
+    C(sh, "C2", "220µ/25V", 320, 165, "VS", "GND", FP_CP8, pol=True)
 
 
 # ============================================================================
@@ -256,7 +254,7 @@ SR_OUT = [
     ["ROW1", "ROW2", "ROW3", "ROW4", "ROW5", "ROW6", "ROW7", "BUZ"],
     ["LBUS1", "LBUS2", "LBUS3", "LBUS4", "LBUS5", "LBUS6", "CH_OE", "CH_CLR"],
     ["CH_SRCLK", "CH_RCLK", "CH_DLED", "A0", "A1", "A2", "A3", "A4"],
-    ["CE1", "CE2", "WR", "RD", "FL", "RST", "SPARE1", "SPARE2"],
+    ["CE1", "CE2", "WR", "RD", "FL", "RST", "VS_EN", "SPARE2"],
 ]
 
 
@@ -276,8 +274,7 @@ def sheet_595(sh):
         nets.update(dict(zip(outs, SR_OUT[i])))
         sh.part("U%d" % (i + 1), "74xx:74HCT595", "74HCT595", FP_DIP16, x, 110, 0, nets)
         C(sh, "C%d" % (3 + i), "100n", x + 10.16, 150, "+5V", "GND")
-    sh.text("Reserve-Ausgänge (5 V) auf Testpads", 300, 165)
-    sh.part("TP4", "Connector:TestPoint", "SPARE1", FP_TP, 310, 180, 0, {"1": "SPARE1"})
+    sh.text("Reserve-Ausgang (5 V) auf Testpad", 300, 165)
     sh.part("TP5", "Connector:TestPoint", "SPARE2", FP_TP, 325.24, 180, 0, {"1": "SPARE2"})
 
 
@@ -290,18 +287,18 @@ PICO = {
     "GPIO11": "KCOL4_R", "GPIO12": "KCOL5_R", "GPIO13": "KCOL6_R", "GPIO14": "KEY_CHSEL_R",
     "GPIO15": "KEY_TPD_R", "GPIO16": "ENC_A_R", "GPIO17": "ENC_B_R", "GPIO18": "SR_SCK",
     "GPIO19": "SR_DAT", "GPIO20": "SDA", "GPIO21": "SCL", "GPIO22": "SR_LATCH",
-    "GPIO26_ADC0": "MIDI_TX", "GPIO27_ADC1": "SR_OE", "GPIO28_ADC2": "VBAT_SENSE",
+    "GPIO26_ADC0": "MIDI_TX", "GPIO27_ADC1": "SR_OE", "GPIO28_ADC2": "VBUS_SENSE",
     "VSYS": "+5V", "3V3": "+3V3", "GND": "GND", "AGND": "GND",
-    "VBUS": "NC", "3V3_EN": "NC", "RUN": "NC", "ADC_VREF": "NC",
+    "VBUS": "+5V", "3V3_EN": "NC", "RUN": "RUN", "ADC_VREF": "NC",
 }
 
 
 def sheet_pico(sh):
     sh.text("Raspberry Pi Pico 2 W (RP2350, WLAN/BT) und Extras", 30, 20, 2.5, True)
-    sh.text("Pico auf 2 × 20 Buchsenleisten. VSYS aus +5V; VBUS (USB) nicht verbunden.\n"
-            "USB nur für Daten/Flashen über die Micro-USB-Buchse des Pico (Einbau-Verlängerung auf USB-C).\n"
-            "Steckt nur USB, speist der Pico über seine Diode VBUS→VSYS die +5V-Schiene (D4 sperrt zum Regler hin).\n"
-            "GP0–25 sind 5-V-tolerant (nur bei versorgtem Pico), GP26–28 nicht.", 30, 27)
+    sh.text("Pico auf 2 × 20 Buchsenleisten. VBUS und VSYS beide an +5V (USB ist die einzige Quelle).\n"
+            "USB-Daten kommen von der USB-C-Buchse J9 über J10 und drei kurze Drähte an die Testpunkte\n"
+            "auf der Pico-Unterseite: TP2 = D−, TP3 = D+, TP1 = GND, TP6 = BOOTSEL. Die Micro-USB-Buchse des Pico bleibt frei\n"
+            "(nie gleichzeitig mit J9 benutzen). GP0–25 sind 5-V-tolerant (nur bei versorgtem Pico), GP26–28 nicht.", 30, 27)
     pins = k.pins(k.get_symbol("MCU_Module:RaspberryPi_Pico"))
     nets = {}
     for num, p in pins.items():
@@ -318,11 +315,12 @@ def sheet_pico(sh):
     sh.part("J2", "Connector_Generic:Conn_01x04", "Qwiic", FP_HDR4, 215, 100, 0,
             {"1": "GND", "2": "+3V3", "3": "SDA", "4": "SCL"})
 
-    # Akkuspannung
-    sh.text("Spannung SYS bzw. Akku: 12,6 V → 2,27 V", 160, 125)
-    R(sh, "R21", "100k", 175, 137.16, "SYS", "VBAT_SENSE")
-    R(sh, "R22", "22k", 175, 144.78, "VBAT_SENSE", "GND")
-    C(sh, "C7", "100n", 205, 142, "VBAT_SENSE", "GND")
+    # USB-Drähte und Tasten
+    sh.text("Drähte zur Pico-Unterseite (TP2, TP3, TP6, TP1)\nund Tasten RESET / BOOT (nur zur Not)", 160, 125)
+    sh.part("J10", "Connector_Generic:Conn_01x04", "Pico-TP", FP_HDR4, 175, 147, 0,
+            {"1": "USB_DM", "2": "USB_DP", "3": "BOOTSEL", "4": "GND"})
+    sh.part("SW1", "Switch:SW_Push", "RESET", "Button_Switch_THT:SW_PUSH_6mm", 205, 140, 0, {"1": "RUN", "2": "GND"})
+    sh.part("SW2", "Switch:SW_Push", "BOOT", "Button_Switch_THT:SW_PUSH_6mm", 205, 152, 0, {"1": "BOOTSEL", "2": "GND"})
 
     # MIDI
     sh.text("MIDI-OUT (3,3-V-Beschaltung nach MIDI-Spezifikation)\n"
@@ -350,50 +348,39 @@ def sheet_pico(sh):
 
 
 # ============================================================================
-# Blatt 5: Versorgung und Akku
+# Blatt 5: Versorgung über USB-C
 # ============================================================================
 def sheet_power(sh):
-    sh.text("Versorgung: Akku 3S (3 × 18650), Laden über USB-C-Modul, Ein/Aus, 5 V", 30, 20, 2.5, True)
-    sh.text("BMS mit Low-Side-Schaltern: GND der Schaltung = P− des BMS, BAT_N (Minus der Zellen) geht nur ans BMS.\n"
-            "Lademodul (IP2326, USB-C) an P+/P−. Akku über Polyfuse F1 auf SYS_IN (keine 12-V-Buchse, Entscheidung 2026-11-30).\n"
-            "Ein/Aus schaltet SYS (Last), der Lader bleibt aktiv. SYS speist VS des Display-Boards direkt.\n"
-            "D4 hinter dem 5-V-Regler verhindert Rückspeisung, wenn nur USB steckt.", 30, 27)
+    sh.text("Versorgung: USB-C (5 V) und Hochsetzer auf 12 V für die LEDs", 30, 20, 2.5, True)
+    sh.text("Eine USB-C-Buchse für alles: Strom und USB-Daten (HID, MIDI, Seriell, Flashen). Kein Akku (Entscheidung 2026-11-30).\n"
+            "J9 = USB-C-Breakout mit 5,1k an CC (z. B. Adafruit 4090) auf Stiftleisten, hochgesetzt hinter den Rückwand-Ausschnitt.\n"
+            "+5V = VBUS über Polyfuse F1: Logik, Displays, Pico (VBUS und VSYS verbunden; laut Datenblatt erlaubt, wenn USB die einzige Quelle ist).\n"
+            "VS (LED-Versorgung, TP2) = 12 V aus dem Hochsetzer U6 (Pololu U3V40F12). EN über das 595-Bit VS_EN, ohne Ansteuerung an.\n"
+            "Abgeschaltet liegt VS auf ca. 5 V (Durchlauf über den Hochsetzer); die LEDs bleiben dann dunkel.\n"
+            "Strombedarf: bis ca. 1,8 A mit allen LEDs; an einem PC-Anschluss mit 0,5 A begrenzt die Firmware die Helligkeit.", 30, 27)
 
-    sh.text("Akku: 3 Einzelhalter Keystone 1042 auf der Platine", 30, 55)
-    sh.part("BT1", "Device:Battery_Cell", "18650", FP_BAT, 45, 80, 0, {"+": "BT_1", "-": "BAT_N"})
-    sh.part("BT2", "Device:Battery_Cell", "18650", FP_BAT, 65, 80, 0, {"+": "BT_2", "-": "BT_1"})
-    sh.part("BT3", "Device:Battery_Cell", "18650", FP_BAT, 85, 80, 0, {"+": "BAT_P", "-": "BT_2"})
+    sh.text("USB-C-Breakout (Pinreihenfolge nach Kauf anpassen!)", 30, 65)
+    sh.part("J9", "Connector_Generic:Conn_01x04", "USB-C-Breakout", FP_HDR4, 45, 85, 0,
+            {"1": "VBUS_IN", "2": "GND", "3": "USB_DP", "4": "USB_DM"})
+    sh.part("F1", "Device:Polyfuse", "MF-RG300", FP_FUSE, 80, 85, 90, {"1": "VBUS_IN", "2": "+5V"})
+    C(sh, "C11", "100µ/10V", 100, 88, "+5V", "GND", FP_CP6, pol=True)
 
-    sh.text("BMS 3S mit Balancer (Modul)", 110, 55)
-    sh.part("J5", "Connector_Generic:Conn_01x05", "BMS: B-,B1,B2,B+,P-", fp_xh(5), 125, 80, 0,
-            {"1": "BAT_N", "2": "BT_1", "3": "BT_2", "4": "BAT_P", "5": "GND"})
-    sh.text("Lademodul IP2326 (OUT+, OUT-)", 170, 55)
-    sh.part("J6", "Connector_Generic:Conn_01x02", "Lader IP2326", fp_xh(2), 185, 78.74, 0,
-            {"1": "BAT_P", "2": "GND"})
-    sh.text("Sicherung im Lastzweig", 30, 105)
-    sh.part("F1", "Device:Polyfuse", "MF-RG300", FP_FUSE, 50, 125, 90, {"1": "BAT_P", "2": "SYS_IN"})
+    sh.text("Hochsetzer 5 V → 12 V, Pololu U3V40F12 (Pinreihenfolge nach Kauf anpassen!)", 140, 65)
+    sh.part("U6", "Connector_Generic:Conn_01x06", "Pololu U3V40F12", "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+            160, 87.63, 0, {"1": "+5V", "2": "+5V", "3": "GND", "4": "GND", "5": "VS", "6": "VS_EN"})
+    C(sh, "C9", "33µ/10V", 185, 88, "+5V", "GND", FP_CP5, pol=True)
+    C(sh, "C8", "220µ/25V", 205, 88, "VS", "GND", FP_CP8, pol=True)
 
-    sh.text("Ein/Aus (Kippschalter in der Abdeckplatte)", 110, 105)
-    sh.part("J8", "Connector_Generic:Conn_01x02", "Schalter", fp_xh(2), 125, 128.27, 0, {"1": "SYS_IN", "2": "SYS"})
-    C(sh, "C8", "220µ/25V", 150, 130, "SYS", "GND", FP_CP8, pol=True)
+    sh.text("5-V-Messung für die Firmware (GP28): 5,25 V → 3,15 V", 250, 65)
+    R(sh, "R21", "10k", 265, 80, "+5V", "VBUS_SENSE")
+    R(sh, "R22", "15k", 265, 87.62, "VBUS_SENSE", "GND")
+    C(sh, "C7", "100n", 290, 86, "VBUS_SENSE", "GND")
 
-    sh.text("5 V: Traco TSR 2-2450 (2 A), Schottky gegen Rückspeisung", 180, 105)
-    sh.part("U5", "Converter_DCDC:TSR2-2450", "TSR 2-2450", "", 205, 128.27, 0,
-            {"Vin": "SYS", "GND": "GND", "Vout": "5V_REG"})
-    C(sh, "C9", "10µ/25V", 188, 140, "SYS", "GND", FP_CP5, pol=True)
-    C(sh, "C10", "22µ/10V", 222, 140, "5V_REG", "GND", FP_CP5, pol=True)
-    sh.part("D4", "Device:D_Schottky", "1N5822", FP_D5822, 245, 125.73, 180, {"A": "5V_REG", "K": "+5V"})
-    C(sh, "C11", "100µ/10V", 265, 130, "+5V", "GND", FP_CP6, pol=True)
-
-    sh.text("Befestigung: H1/H2 unten (M3, Ring an GND), H3/H4 hinten (M2, Halter zur Rückwand)", 110, 160)
-    sh.part("H1", "Mechanical:MountingHole_Pad", "M3 Boden", "MountingHole:MountingHole_3.2mm_M3_Pad", 120, 175, 0, {"1": "GND"}, bom=False)
-    sh.part("H2", "Mechanical:MountingHole_Pad", "M3 Boden", "MountingHole:MountingHole_3.2mm_M3_Pad", 135, 175, 0, {"1": "GND"}, bom=False)
-    sh.part("H3", "Mechanical:MountingHole", "M2 Rückwand", "MountingHole:MountingHole_2.2mm_M2", 150, 175, 0, bom=False)
-    sh.part("H4", "Mechanical:MountingHole", "M2 Rückwand", "MountingHole:MountingHole_2.2mm_M2", 165, 175, 0, bom=False)
-
-    sh.text("Versorgungs-Flags für den ERC", 30, 160)
-    sh.flag("SYS", 40, 175)
-    sh.flag("+5V", 55, 175)
+    sh.text("Befestigung: H1/H2 unten (M3, Ring an GND), H3/H4 hinten (M2, Halter zur Rückwand)", 30, 120)
+    sh.part("H1", "Mechanical:MountingHole_Pad", "M3 Boden", "MountingHole:MountingHole_3.2mm_M3_Pad", 40, 135, 0, {"1": "GND"}, bom=False)
+    sh.part("H2", "Mechanical:MountingHole_Pad", "M3 Boden", "MountingHole:MountingHole_3.2mm_M3_Pad", 55, 135, 0, {"1": "GND"}, bom=False)
+    sh.part("H3", "Mechanical:MountingHole", "M2 Rückwand", "MountingHole:MountingHole_2.2mm_M2", 70, 135, 0, bom=False)
+    sh.part("H4", "Mechanical:MountingHole", "M2 Rückwand", "MountingHole:MountingHole_2.2mm_M2", 85, 135, 0, bom=False)
 
 
 # ============================================================================
@@ -402,7 +389,7 @@ def main():
         Sheet("Stecker", "stecker.kicad_sch", "Anschluss Display-Board", 2, uid("sheet", "stecker")),
         Sheet("Schieberegister", "schieberegister.kicad_sch", "Schieberegister 74HCT595", 3, uid("sheet", "sr")),
         Sheet("Pico", "pico.kicad_sch", "Pico 2 W und Extras", 4, uid("sheet", "pico")),
-        Sheet("Versorgung", "versorgung.kicad_sch", "Versorgung und Akku", 5, uid("sheet", "power")),
+        Sheet("Versorgung", "versorgung.kicad_sch", "Versorgung über USB-C", 5, uid("sheet", "power")),
     ]
     for sh, fn in zip(sheets, [sheet_stecker, sheet_595, sheet_pico, sheet_power]):
         fn(sh)
@@ -412,7 +399,7 @@ def main():
     root.uuid = ROOT_UUID
     root.text("BSMS Keyboard Controller Rev 1", 30, 20, 3.5, True)
     root.text("Ersatz für das Controllerboard der Bruker-BSMS/2-Tastatur. Raspberry Pi Pico 2 W, 4 × 74HCT595,\n"
-              "Akku 3S (3 × 18650), MIDI-DIN, Summer, Qwiic. Platine 168 × 109 mm, alle Bauteile bedrahtet (THT).\n"
+              "Versorgung über USB-C, MIDI-DIN, Summer, Qwiic. Platine 168 × 109 mm, alle Bauteile bedrahtet (THT).\n"
               "Signalnamen: siehe PINOUT.md, Abschnitt „Zielplatine Rev 1“.", 30, 30)
     blocks = []
     for i, sh in enumerate(sheets):

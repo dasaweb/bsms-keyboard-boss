@@ -24,7 +24,7 @@
 		)
 		(uuid "9726087b-5ecc-52de-aa08-2353b3eb47c3")
 	)
-	(text "Ersatz für das Controllerboard der Bruker-BSMS/2-Tastatur. Raspberry Pi Pico 2 W, 4 × 74HCT595,\nAkku 3S (3 × 18650), MIDI-DIN, Summer, Qwiic. Platine 168 × 109 mm, alle Bauteile bedrahtet (THT).\nSignalnamen: siehe PINOUT.md, Abschnitt „Zielplatine Rev 1“."
+	(text "Ersatz für das Controllerboard der Bruker-BSMS/2-Tastatur. Raspberry Pi Pico 2 W, 4 × 74HCT595,\nVersorgung über USB-C, MIDI-DIN, Summer, Qwiic. Platine 168 × 109 mm, alle Bauteile bedrahtet (THT).\nSignalnamen: siehe PINOUT.md, Abschnitt „Zielplatine Rev 1“."
 		(exclude_from_sim no)
 		(at 30.48 30.48 0)
 		(effects
@@ -68,7 +68,7 @@
 		)
 		(uuid "8a990a8d-2e66-59ef-bf8d-4fbce6c5b4e7")
 	)
-	(text "Versorgung und Akku"
+	(text "Versorgung über USB-C"
 		(exclude_from_sim no)
 		(at 162.56 124.46 0)
 		(effects
@@ -77,7 +77,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "67507b84-f66d-5699-95e6-0593663ca993")
+		(uuid "c829c436-aebb-5ee2-b25c-bcfea1ff5070")
 	)
 	(sheet
 		(at 40 60)

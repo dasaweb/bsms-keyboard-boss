@@ -280,7 +280,7 @@ Anlass: Der Nutzer und ein Kollege sind sicher, dass im Originalbetrieb einzelne
 - **Stand 2026-10-13:** Die Displays sind fertig. Der Sketch `keys` steuert jetzt das komplette Board: Tasten, alle LEDs, beide Displays mit Text, Umlauten, Pixel-Emojis, Animation und Helligkeit. Der Nutzer ist begeistert („Hammer“).
 - **Stand 2026-10-14:** Auch der **Encoder läuft** (A = D19, B = D21, Versorgung als Notlösung über D20 mit 4,6 V gemessen; die Richtung ist korrigiert, 1024 Schritte pro Umdrehung bestätigt). Dazu kamen die Uhr (DIFF. MODE), Umlaute und Pixel-Emojis per UDC sowie das Männchen am Drehrad. **Damit funktioniert die gesamte Bedienhardware.**
 - **Stand Sitzungsende 2026-10-23:** Die gesamte Bedienhardware ist frei ansteuerbar, jetzt auch jede Router-LED und jedes Bar-Segment (P60 = DLED an D14). Auf dem Mega: `keys`. Verdrahtung wie in `PINOUT.md` „versorgt“, aber P60 an D14 und P02 abgesteckt; 12-V-Netzteil (das 9-V-Netzteil ist defekt), P17 an VIN. **Nächster Schritt (ab 2026-10-26 geplant): Hardwareentwurf der Zielplatine** (siehe „Planung Zielhardware“; vorher Strom messen und Rastermaß prüfen).
-- **Stand 2026-11-30:** Hardware entschieden: Pico 2 W, 4 × 74HCT595, 3S-Akku, MIDI-DIN, Summer, Qwiic, alles möglichst THT (siehe „Zielplatine Rev 1“). 5-V-Toleranz im RP2350-Datenblatt geprüft. Mechanik aus Nutzerangaben und Fotos des alten Controllerboards übernommen. KiCad-Projekt `hardware/bsms-controller/` mit Kontur und Befestigungslöchern angelegt, DRC fehlerfrei. Messschieber-Werte M1–M20 eingetragen (Messblatt-Artifact). **Schaltplan fertig** (ERC: nur die bekannte Meldung GND/AGND des Pico-Symbols; Netzliste 0 Fehler). **Grobplatzierung fertig** (DRC mit Schaltplan-Abgleich: 0 Abweichungen, keine Überlappungen, Routing offen). Statusseite mit Bildern: https://claude.ai/artifact/NLxsKJoTTCWWVxYkoSXrfC. **Geklärt (Nutzer, 2026-11-30):** J3 ist ein 3M 3764, Pin 1 liegt in der oberen Reihe (weiter weg von der Platine) auf GND, wie im Entwurf. Hintere Löcher max. 2,2 mm (M2). Akku-Raum mittig. Encoder-Kabel: rot = Pin 1 GND, Pin 2 (NC) ohne Ader, dann grau = A, +5 V, B; J4 = 1 GND, 2 A, 3 +5 V, 4 B passt. **12-V-Buchse entfällt** (mit ihr D2/D3), der Akku geht über F1 direkt auf den Schalter. Ohne Akku läuft das Gerät nicht mehr; nur USB am Pico versorgt die Logik ohne LEDs. Erledigt sind damit:  Vorher noch klären: Ø der hinteren Löcher (M3 = 2 mm?), seitliche Lage der Akku-Zone, Zuordnung der Encoder-Adern.
+- **Stand 2026-11-30:** Hardware entschieden: Pico 2 W, 4 × 74HCT595, Versorgung über USB-C (Akku am Ende des Tages verworfen), MIDI-DIN, Summer, Qwiic, alles möglichst THT (siehe „Zielplatine Rev 1“). 5-V-Toleranz im RP2350-Datenblatt geprüft. Mechanik aus Nutzerangaben und Fotos des alten Controllerboards übernommen. KiCad-Projekt `hardware/bsms-controller/` mit Kontur und Befestigungslöchern angelegt, DRC fehlerfrei. Messschieber-Werte M1–M20 eingetragen (Messblatt-Artifact). **Schaltplan fertig** (ERC: nur die bekannte Meldung GND/AGND des Pico-Symbols; Netzliste 0 Fehler). **Grobplatzierung fertig** (DRC mit Schaltplan-Abgleich: 0 Abweichungen, keine Überlappungen, Routing offen). Statusseite mit Bildern: https://claude.ai/artifact/NLxsKJoTTCWWVxYkoSXrfC. **Geklärt (Nutzer, 2026-11-30):** J3 ist ein 3M 3764, Pin 1 liegt in der oberen Reihe (weiter weg von der Platine) auf GND, wie im Entwurf. Hintere Löcher max. 2,2 mm (M2). Akku-Raum mittig. Encoder-Kabel: rot = Pin 1 GND, Pin 2 (NC) ohne Ader, dann grau = A, +5 V, B; J4 = 1 GND, 2 A, 3 +5 V, 4 B passt. **12-V-Buchse entfällt** (mit ihr D2/D3), der Akku geht über F1 direkt auf den Schalter. Ohne Akku läuft das Gerät nicht mehr; nur USB am Pico versorgt die Logik ohne LEDs. Erledigt sind damit:  Vorher noch klären: Ø der hinteren Löcher (M3 = 2 mm?), seitliche Lage der Akku-Zone, Zuordnung der Encoder-Adern.
 - **Offen:**
   1. **USB-HID bzw. MIDI**, das eigentliche Ziel. Hardware entschieden (2026-11-30): Pico 2 W auf eigener Platine, siehe „Zielplatine Rev 1“ unten.
   2. ~~Strom messen~~ erledigt 2026-10-23 (Selbsttest nicht gemessen):
@@ -307,8 +307,8 @@ Anlass: Der Nutzer und ein Kollege sind sicher, dass im Originalbetrieb einzelne
 - **Zielplatine Rev 1 (Entscheidungen 2026-11-30):** ersetzt das alte Controllerboard und hat dieselbe Größe. Die Pin-Belegung steht in `PINOUT.md` unter „Zielplatine Rev 1“.
   - **Vorgaben des Nutzers:**
     - Controller mit WLAN, also **Raspberry Pi Pico 2 W**.
-    - **Akku eingebaut** (3 × 18650).
-    - Extras: Summer, I²C/Qwiic, Akkuspannung messen, **MIDI-DIN-Ausgang im Loch des alten roten Tasters SW1** (wird aufgebohrt).
+    - ~~Akku eingebaut~~ (zurückgenommen am 2026-11-30, siehe „Kein Akku“).
+    - Extras: Summer, I²C/Qwiic, **MIDI-DIN-Ausgang im Loch des alten roten Tasters SW1** (wird aufgebohrt).
     - Kein fliegender Prototyp.
     - **Bauteile möglichst bedrahtet (THT), von Hand lötbar.** Wo es nur QFN gibt, ein fertiges Modul nehmen.
     - Gehäuse aus Kunststoff, also kein WLAN-Problem.
@@ -337,27 +337,22 @@ Anlass: Der Nutzer und ein Kollege sind sicher, dass im Originalbetrieb einzelne
   - **Einschaltsicherheit:**
     - GP27 (/OE der eigenen 595) hat einen 10k-Pull-up auf 3,3 V. Dazu je 10k nach 5 V an P28, P18, P20 und P54.
     - Bis die Firmware gültige Daten geschoben hat, sind die 595 hochohmig, das Board bleibt dunkel, kein Display ist angewählt.
-  - **Akku 3S** (9,0–12,6 V):
-    - Passt direkt als VS. Das Original lief mit 10,9 V ungeregelt, gemessen 11,3 V bei ca. 9 mA je LED.
-    - 4 Zellen passen nicht: 4S (bis 16,8 V) bräuchte einen Regler für VS, 2S2P ist zu niedrig für die Matrix-LEDs. Mehr Kapazität nur mit 3S2P (6 Zellen).
-    - Laufzeit mit 3 × 3000 mAh (ca. 32 Wh): typisch ca. 3 W → ca. 10 h; alles an (ca. 7,5 W) → ca. 4 h.
-  - **Versorgung** (THT bzw. fertige Module):
-    - **Laden:** Modul mit **IP2326** (USB-C, Hochsetzer, 2S/3S, max. 15 W Eingang; bei 3S CON_SEL auf 3S; Nachladeschwelle 12,0 V; mit 5 V eher ca. 10 W, mit 9 V per QC/PD voll).
-    - **Schutz:** Laut Quellenlage balanciert der IP2326 nur bei 2S. Deshalb zusätzlich ein **3S-BMS mit Balancer** am Pack, dazu Sicherung im Akkuzweig und geschützte, gleiche Zellen.
-      - Balancer-Adern in der Reihenfolge 0 / 4,2 / 8,4 / 12,6 V anschließen.
-      - Das Gerät darf beim Laden laufen. Die Last hängt parallel am Akku, das Abschalten am Ladeende ist dann ungenau; das ist bei CV 12,6 V unkritisch.
-    - **12-V-Buchse** (vorhandenes 12-V-Netzteil) per Schottky-ODER auf SYS, für Betrieb ohne Akku. Laden geht nur über USB-C.
-    - **Ein/Aus:** Kippschalter in der Rückwand-Abdeckplatte, Kabel zur Platine. Er schaltet SYS (max. ca. 1,5 A), der Lader bleibt aktiv.
-    - **SYS** = VS (TP2: P17/19/21/23, max. 0,47 A gemessen) und der Eingang des 5-V-Reglers **Traco TSR 2-2450** (SIP-3, 6,5–36 V, 2 A). Bedarf auf 5 V ca. 0,6 A.
-    - **Rückspeisung:**
-      - Steckt nur USB (Daten), speist der Pico über seine Diode VBUS → VSYS die 5-V-Schiene.
-      - Ohne Sperre liefe das rückwärts durch den TSR auf SYS/VS: Die Router-LEDs glimmen dann, wie beim Mega mit ca. 4,3 V über VIN.
-      - Das Datenblatt des TSR 2 sagt dazu nichts. Deshalb **Schottky (z. B. 1N5822) hinter dem TSR**. Die Schiene liegt dann bei ca. 4,65–4,7 V, die HDSP-2112 braucht mindestens 4,5 V. Beim Schaltplan nachrechnen, notfalls einen Regler mit 5,2 V oder eine Ideal-Diode.
-    - Teiler 100k/22k von SYS auf GP28 (ADC2) für die Akkuspannung.
-  - **USB:**
-    - Daten und Flashen über den Micro-USB des Pico, mit einer Einbau-Verlängerung auf USB-C in der Abdeckplatte.
-    - Laden über die USB-C-Buchse des Lademoduls.
-    - Flashen per BOOTSEL bzw. 1200-Baud-Reset aus der IDE.
+  - **Kein Akku (Entscheidung des Nutzers, 2026-11-30):** Kabellos wäre ein Randfall, das Gerät ist dafür zu groß, dazu kommen die üblichen Akku-Probleme. Verworfen sind damit 3S-Akku, BMS, IP2326-Lademodul, Ein/Aus-Schalter, TSR-5-V-Regler und 12-V-Buchse.
+    - Recherche dazu, falls es wieder aufkommt: Das Standardmodul IP2326 misst 30 × 20 mm und hat USB-C an der Schmalseite sowie die Pads +/−/M. Es gleicht nur bei 2S aus. Hinter dem Ausschnitt wäre neben den Akkuhaltern nur 12 mm Tiefe frei gewesen.
+  - **Versorgung über eine USB-C-Buchse für Strom und Daten** (HID, MIDI, Seriell, Flashen):
+    - **J9 = USB-C-Breakout** mit 5,1k an CC, z. B. Adafruit 4090 (Horizontal, 20,4 × 14,2 mm, D+/D− herausgeführt). Er sitzt auf Stiftleisten so hoch gesetzt, dass die Buchse im Ausschnitt liegt (8–22,6 mm über der Platine). **Pinreihenfolge und Footprint nach dem Kauf anpassen.**
+    - **+5V** = VBUS über Polyfuse F1 (MF-RG300). Pico **VBUS und VSYS sind verbunden**; laut Datenblatt ist das erlaubt, wenn USB die einzige Quelle ist.
+    - **USB-Daten zum Pico:** Drei kurze Drähte von J10 an die Testpunkte auf der Pico-Unterseite: TP2 = D−, TP3 = D+, TP1 = GND (Pico-2-W-Datenblatt). Die Micro-USB-Buchse des Pico bleibt frei und darf nie gleichzeitig mit J9 benutzt werden.
+    - **VS = 12 V aus dem Hochsetzer U6, Pololu U3V40F12** (15,2 × 15,2 mm, 0,1″-Raster, VIN und GND doppelt, EN mit 30k-Pull-up auf VIN, Abschalten unter 0,4 V, Softstart, max. 3,5 A Eingangsstrom). **Pinreihenfolge nach dem Kauf anpassen.** EN hängt am 595-Bit VS_EN, ohne Ansteuerung ist der Hochsetzer an. Abgeschaltet liegt VS auf ca. 5 V (Durchlauf), die LEDs bleiben dunkel.
+    - 12 V statt der originalen 10,9 V: etwa 8 % mehr LED-Strom, unkritisch.
+    - **Strombedarf an 5 V:**
+      - alle LEDs: ca. 0,5 A × 12 V / 0,9 → ca. 1,4 A, dazu Logik bis 0,35 A, zusammen bis ca. 1,8 A
+      - typischer Betrieb deutlich weniger
+      - Ein PC-Anschluss mit 0,5 A reicht für den Normalbetrieb, aber nicht für alle LEDs. Die Firmware begrenzt deshalb Helligkeit bzw. Anzahl der LEDs.
+      - Die Firmware misst +5V über einen Teiler 10k/15k an GP28 (ADC2).
+    - **Tasten:** SW1 RESET (RUN) und SW2 BOOT (Draht an TP6 = BOOTSEL), nur für den Notfall. Normal geflasht wird per USB (Arduino-IDE mit 1200-Baud-Reset bzw. picotool).
+    - **Drahtlos programmieren:** Mit dem Arduino-Core für den Pico (earlephilhower) geht nach dem ersten Flashen auch OTA über WLAN. USB bleibt aber das Hauptkabel, weil HID/MIDI ohnehin USB brauchen.
+    - **Abdeckplatte** im D-Sub-Ausschnitt: nur noch eine Öffnung für die USB-C-Buchse von J9.
   - **Weitere Teile (THT):**
     - Pico 2 W auf 2 × 20 Buchsenleisten. Antennenende an den Platinenrand, darunter kein Kupfer (Pico-2-W-Datenblatt Kap. 2.1).
     - 595 in Sockeln.
@@ -379,18 +374,12 @@ Anlass: Der Nutzer und ein Kollege sind sicher, dass im Originalbetrieb einzelne
       - Platinenbuchsen liegen dafür zu tief. USB-C, 12 V und Schalter sitzen deshalb in der Abdeckplatte (Einbaubuchsen) oder auf einer kleinen Rückwandplatine. Bei 54,5 Breite wird es mit 2 × USB-C, DC-Buchse und Schalter eng, beim Schaltplan entscheiden (evtl. ohne 12-V-Buchse).
     - **SW1 → MIDI-DIN:** Mitte 93 vom linken Rand (M4), Achse 5 über der Platine (M8), Loch in der Rückwand Ø 5 (M9). Eine gewinkelte DIN-Platinenbuchse hat ihre Achse höher als 5. Das neue Loch (Ø ca. 16) sitzt dann etwas höher als das alte. Achshöhe aus dem Datenblatt der gewählten Buchse nehmen.
     - **J3 ist gewinkelt:** Die Öffnung zeigt nach vorn, der Stecker sitzt bündig an der Vorderkante und mittig. **Pin 1 rechts** (Nutzer, Dreieck am Gehäuse). In Rev 1 also einen gewinkelten 2×32-Wannenstecker mit Auswurfhebeln, mittig an der Vorderkante, Pin 1 rechts. Pin 1 = Ader P01.
-    - **Akku:**
-      - Freier Raum hinten: 80 tief ab Rückwand (M16), 90 breit (M17), 26 hoch über der Platine (M11). Die seitliche Lage ist noch offen, im Skript mittig angenommen.
-      - Ein 3S-Halter (ca. 78 × 62 × 21) passt quer liegend: Zellachse parallel zur Rückwand, 78 breit, 62 tief.
-      - 3S2P passt nicht (doppelte Höhe 42 > 26), 4 Zellen nebeneinander würden passen (82 < 90), sind aber elektrisch nicht gewollt. Es bleibt bei **3S1P**.
-      - Vorschlag: drei Einzelhalter 18650 zum Einlöten (THT) direkt auf die Platine.
-      - Die Tiefe ist knapp: Abdeckplatte bzw. Buchsen hinten + 62 Halter ≤ 78 ab Platinenkante.
-      - Unter dem Akku nur flache Bauteile (Höhe ≤ ca. 4).
+    - **Freier Raum hinten** (für den verworfenen Akku gemessen): 80 tief ab Rückwand (M16), 90 breit (M17), mittig, 26 hoch über der Platine (M11).
     - **Encoder-Kabel:** angelötet an TP10–TP13 des alten Boards, 4 Adern grau, grau, grau, rot (rot an TP13; vermutlich Ader 1). Kabellänge 200 (M18), Luftlinie eingebaut 135 (M19).
       - Rev 1: 4-poliger Anschluss (Lötpads oder Stiftleiste) irgendwo in Reichweite.
       - Zuordnung Ader → Encoder-Pin (1 GND, 3 A, 4 +5 V, 5 B) noch stromlos durchpiepsen.
-  - **Schaltungsdetails (2026-11-30):** MIDI über eine Einbau-DIN-Buchse im aufgebohrten SW1-Loch, per Kabel an J3 (JST-XH 3), weil KiCad keinen DIN-5-Footprint hat und die Achshöhe so frei bleibt. Akku als 3 Einzelhalter Keystone 1042 auf der Platine. BMS (J5) und Lademodul (J6) als Module an JST-XH. GND der Schaltung = P− des BMS. Akku über Polyfuse F1 auf SYS_IN, Schalter J8 → SYS (12-V-Buchse und ODER-Dioden am 2026-11-30 gestrichen). Hinter dem TSR sitzt Schottky D4 → +5V. Pico: AGND an GND (Datenblatt erlaubt das; das KiCad-Symbol führt GND und AGND beide als Power-Ausgang, daher die eine ERC-Meldung). Pico-Antenne am linken Platinenrand.
-  - **KiCad-Projekt:** `hardware/bsms-controller/`. Kontur, Befestigungslöcher und Lagemarken (J3, Ausschnitt, MIDI, Akku-Zone) erzeugt `hardware/make_outline.py` (mit KiCads Python), mit den Messwerten vom 2026-11-30. **3D für FreeCAD:** `kicad-cli.exe pcb export step --subst-models --force -o bsms-controller.step bsms-controller.kicad_pcb` im Projektordner. Die Datei `hardware/bsms-controller/bsms-controller.step` öffnet FreeCAD 1.1 direkt (unter Windows installiert, `C:\Program Files\FreeCAD 1.1`, Kommandozeile `bin/freecadcmd.exe`). Nach jeder Änderung an der Platine neu exportieren. Sobald Bauteile platziert sind, enthält die STEP auch deren 3D-Modelle (Grundlage für Abdeckplatte und Akkuhalter).
+  - **Schaltungsdetails (2026-11-30):** MIDI über eine Einbau-DIN-Buchse im aufgebohrten SW1-Loch, per Kabel an J3 (JST-XH 3), weil KiCad keinen DIN-5-Footprint hat und die Achshöhe so frei bleibt. Versorgung nur über USB-C (siehe oben), Hochsetzer U6 für VS, 595-Bit VS_EN statt SPARE1. Pico: AGND an GND (Datenblatt erlaubt das; das KiCad-Symbol führt GND und AGND beide als Power-Ausgang, daher die eine ERC-Meldung). Pico-Antenne am linken Platinenrand.
+  - **KiCad-Projekt:** `hardware/bsms-controller/`. Kontur, Befestigungslöcher und Lagemarken (J3, Ausschnitt, MIDI, freier Raum hinten) erzeugt `hardware/make_outline.py` (mit KiCads Python), mit den Messwerten vom 2026-11-30. **3D für FreeCAD:** `kicad-cli.exe pcb export step --subst-models --force -o bsms-controller.step bsms-controller.kicad_pcb` im Projektordner. Die Datei `hardware/bsms-controller/bsms-controller.step` öffnet FreeCAD 1.1 direkt (unter Windows installiert, `C:\Program Files\FreeCAD 1.1`, Kommandozeile `bin/freecadcmd.exe`). Nach jeder Änderung an der Platine neu exportieren. Sobald Bauteile platziert sind, enthält die STEP auch deren 3D-Modelle (Grundlage für die Abdeckplatte).
   - **Reihenfolge:**
     1. Schaltplan Block für Block mit dem Nutzer: Stecker + 595, Pico, Versorgung, Extras.
     2. Stückliste (Reichelt/Mouser), Layout, Fertigung (nur Platine, z. B. JLCPCB/Aisler), Bestückung von Hand.

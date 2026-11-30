@@ -2704,7 +2704,7 @@
 			)
 		)
 	)
-	(global_label "SPARE1"
+	(global_label "VS_EN"
 		(shape passive)
 		(at 340.36 115.57 0)
 		(fields_autoplaced yes)
@@ -2861,7 +2861,7 @@
 			)
 		)
 	)
-	(text "Reserve-Ausgänge (5 V) auf Testpads"
+	(text "Reserve-Ausgang (5 V) auf Testpad"
 		(exclude_from_sim no)
 		(at 299.72 165.1 0)
 		(effects
@@ -2870,92 +2870,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "b2b3d060-8fd9-5d70-b32d-5abbbbbd583f")
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 309.88 180.34 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "cc1c3686-29ad-50c3-93b6-e8a546f813fa")
-		(property "Reference" "TP4"
-			(at 309.88 173.482 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SPARE1"
-			(at 309.88 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
-			(at 314.96 180.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 314.96 180.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point"
-			(at 309.88 180.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "498e2849-98ce-571a-9389-5bee45c36b61")
-		)
-		(instances
-			(project "bsms-controller"
-				(path "/38612980-847e-5a61-833f-891a31418f38/1965491a-dd96-5406-86aa-bc28a6cedf2f"
-					(reference "TP4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "SPARE1"
-		(shape passive)
-		(at 309.88 180.34 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "174eee74-3f7f-557f-a901-140fd3a2ceca")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 309.88 180.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+		(uuid "83cde258-a08f-5555-be53-947506470297")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
