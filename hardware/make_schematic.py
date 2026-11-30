@@ -78,7 +78,7 @@ class Sheet:
         return "/" + ROOT_UUID + ("/" + self.sheet_uuid if self.sheet_uuid else "")
 
     # ---------------------------------------------------------------
-    def part(self, ref, lib_id, value, fp, x, y, rot=0, nets=None, fields="auto", unit=1):
+    def part(self, ref, lib_id, value, fp, x, y, rot=0, nets=None, fields="auto", unit=1, bom=True):
         sym = k.get_symbol(lib_id)
         self.libs[lib_id] = sym
         x, y = g(x), g(y)
@@ -95,7 +95,7 @@ class Sheet:
                 sys.exit("%s: Pin %s gibt es nicht" % (ref, key))
 
         node = ["symbol", ["lib_id", Q(lib_id)], ["at", x, y, rot], ["unit", unit],
-                ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"], ["dnp", "no"],
+                ["exclude_from_sim", "no"], ["in_bom", "yes" if bom else "no"], ["on_board", "yes"], ["dnp", "no"],
                 ["uuid", uid(self.file, ref)]]
         two_pin = len(pins) == 2 and lib_id.startswith("Device:")
         horiz = False
@@ -389,6 +389,12 @@ def sheet_power(sh):
     C(sh, "C10", "22µ/10V", 222, 140, "5V_REG", "GND", FP_CP5, pol=True)
     sh.part("D4", "Device:D_Schottky", "1N5822", FP_D5822, 245, 125.73, 180, {"A": "5V_REG", "K": "+5V"})
     C(sh, "C11", "100µ/10V", 265, 130, "+5V", "GND", FP_CP6, pol=True)
+
+    sh.text("Befestigung: H1/H2 unten (M3, Ring an GND), H3/H4 hinten (M2, Halter zur Rückwand)", 110, 160)
+    sh.part("H1", "Mechanical:MountingHole_Pad", "M3 Boden", "MountingHole:MountingHole_3.2mm_M3_Pad", 120, 175, 0, {"1": "GND"}, bom=False)
+    sh.part("H2", "Mechanical:MountingHole_Pad", "M3 Boden", "MountingHole:MountingHole_3.2mm_M3_Pad", 135, 175, 0, {"1": "GND"}, bom=False)
+    sh.part("H3", "Mechanical:MountingHole", "M2 Rückwand", "MountingHole:MountingHole_2.2mm_M2", 150, 175, 0, bom=False)
+    sh.part("H4", "Mechanical:MountingHole", "M2 Rückwand", "MountingHole:MountingHole_2.2mm_M2", 165, 175, 0, bom=False)
 
     sh.text("Versorgungs-Flags für den ERC", 30, 160)
     sh.flag("SYS", 40, 175)
