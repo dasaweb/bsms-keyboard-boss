@@ -17,6 +17,12 @@ import sys
 
 import pcbnew
 
+try:  # KiCad-Asserts sonst als Windows-Dialog, der das Skript anhält
+    import wx
+    wx.DisableAsserts()
+except Exception:
+    pass
+
 # --- Maße -------------------------------------------------------------------
 BREITE = 109.0            # Nutzer
 LAENGE = 168.0            # Nutzer

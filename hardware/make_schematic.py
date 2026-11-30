@@ -46,7 +46,7 @@ FP_TP = "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
 FP_HDR4 = "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 FP_FUSE = "Fuse:Fuse_Bourns_MF-RG300"
 FP_BZ = "Buzzer_Beeper:Buzzer_12x9.5RM7.6"
-FP_TO92 = "Package_TO_SOT_THT:TO-92_Inline"
+FP_TO92 = "Package_TO_SOT_THT:TO-92_Inline_Wide"
 
 
 def fp_xh(n):
@@ -85,7 +85,8 @@ class Sheet:
             fp = next((str(p[2]) for p in k.findall(sym, "property") if p[1] == "Footprint"), "")
         if fp:
             lib, name = fp.split(":")
-            if not os.path.exists(os.path.join(FPDIR, lib + ".pretty", name + ".kicad_mod")):
+            base = OUTDIR if lib == "bsms" else FPDIR
+            if not os.path.exists(os.path.join(base, lib + ".pretty", name + ".kicad_mod")):
                 sys.exit("Footprint fehlt: " + fp)
         nets = nets or {}
         for key in nets:
@@ -353,21 +354,21 @@ def sheet_pico(sh):
 def sheet_power(sh):
     sh.text("Versorgung: USB-C (5 V) und Hochsetzer auf 12 V für die LEDs", 30, 20, 2.5, True)
     sh.text("Eine USB-C-Buchse für alles: Strom und USB-Daten (HID, MIDI, Seriell, Flashen). Kein Akku (Entscheidung 2026-11-30).\n"
-            "J9 = USB-C-Breakout mit 5,1k an CC (z. B. Adafruit 4090) auf Stiftleisten, hochgesetzt hinter den Rückwand-Ausschnitt.\n"
+            "J9 = USB-C-Breakout Adafruit 4090 (5,1k an CC) auf 1x8-Buchsenleiste + 2 M2-Abstandshalter 11 mm, Buchse liegt im Rückwand-Ausschnitt.\n"
             "+5V = VBUS über Polyfuse F1: Logik, Displays, Pico (VBUS und VSYS verbunden; laut Datenblatt erlaubt, wenn USB die einzige Quelle ist).\n"
             "VS (LED-Versorgung, TP2) = 12 V aus dem Hochsetzer U6 (Pololu U3V40F12). EN über das 595-Bit VS_EN, ohne Ansteuerung an.\n"
             "Abgeschaltet liegt VS auf ca. 5 V (Durchlauf über den Hochsetzer); die LEDs bleiben dann dunkel.\n"
             "Strombedarf: bis ca. 1,8 A mit allen LEDs; an einem PC-Anschluss mit 0,5 A begrenzt die Firmware die Helligkeit.", 30, 27)
 
-    sh.text("USB-C-Breakout (Pinreihenfolge nach Kauf anpassen!)", 30, 65)
-    sh.part("J9", "Connector_Generic:Conn_01x04", "USB-C-Breakout", FP_HDR4, 45, 85, 0,
-            {"1": "VBUS_IN", "2": "GND", "3": "USB_DP", "4": "USB_DM"})
+    sh.text("USB-C-Breakout Adafruit 4090 (Pins laut Eagle-Datei: GND, VBUS, SBU2, CC1, D−, D+, SBU1, CC2)", 30, 65)
+    sh.part("J9", "Connector_Generic:Conn_01x08", "Adafruit 4090", "bsms:Adafruit_4090_USB-C_Breakout", 45, 87.63, 0,
+            {"1": "GND", "2": "VBUS_IN", "3": "NC", "4": "NC", "5": "USB_DM", "6": "USB_DP", "7": "NC", "8": "NC"})
     sh.part("F1", "Device:Polyfuse", "MF-RG300", FP_FUSE, 80, 85, 90, {"1": "VBUS_IN", "2": "+5V"})
     C(sh, "C11", "100µ/10V", 100, 88, "+5V", "GND", FP_CP6, pol=True)
 
-    sh.text("Hochsetzer 5 V → 12 V, Pololu U3V40F12 (Pinreihenfolge nach Kauf anpassen!)", 140, 65)
-    sh.part("U6", "Connector_Generic:Conn_01x06", "Pololu U3V40F12", "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
-            160, 87.63, 0, {"1": "+5V", "2": "+5V", "3": "GND", "4": "GND", "5": "VS", "6": "VS_EN"})
+    sh.text("Hochsetzer 5 V → 12 V, Pololu U3V40F12 (Pins von oben: EN, VIN, VIN, GND, GND, VOUT)", 140, 65)
+    sh.part("U6", "Connector_Generic:Conn_01x06", "Pololu U3V40F12", "bsms:Pololu_U3V40Fx",
+            160, 87.63, 0, {"1": "VS_EN", "2": "+5V", "3": "+5V", "4": "GND", "5": "GND", "6": "VS"})
     C(sh, "C9", "33µ/10V", 185, 88, "+5V", "GND", FP_CP5, pol=True)
     C(sh, "C8", "220µ/25V", 205, 88, "VS", "GND", FP_CP8, pol=True)
 

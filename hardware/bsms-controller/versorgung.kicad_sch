@@ -12,7 +12,7 @@
 		(comment 2 "erzeugt von hardware/make_schematic.py")
 	)
 	(lib_symbols
-		(symbol "Connector_Generic:Conn_01x04"
+		(symbol "Connector_Generic:Conn_01x08"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -21,15 +21,15 @@
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "J"
-				(at 0 5.08 0)
+				(at 0 10.16 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Value" "Conn_01x04"
-				(at 0 -7.62 0)
+			(property "Value" "Conn_01x08"
+				(at 0 -12.7 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -54,7 +54,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -81,16 +81,38 @@
 					(hide yes)
 				)
 			)
-			(symbol "Conn_01x04_1_1"
+			(symbol "Conn_01x08_1_1"
 				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -6.35)
+					(start -1.27 8.89)
+					(end 1.27 -11.43)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
 						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
 					)
 				)
 				(rectangle
@@ -137,8 +159,30 @@
 						(type none)
 					)
 				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -10.033)
+					(end 0 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(pin passive line
-					(at -5.08 2.54 0)
+					(at -5.08 7.62 0)
 					(length 3.81)
 					(name "Pin_1"
 						(effects
@@ -156,7 +200,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
+					(at -5.08 5.08 0)
 					(length 3.81)
 					(name "Pin_2"
 						(effects
@@ -174,7 +218,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -2.54 0)
+					(at -5.08 2.54 0)
 					(length 3.81)
 					(name "Pin_3"
 						(effects
@@ -192,7 +236,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -5.08 0)
+					(at -5.08 0 0)
 					(length 3.81)
 					(name "Pin_4"
 						(effects
@@ -202,6 +246,78 @@
 						)
 					)
 					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -10.16 0)
+					(length 3.81)
+					(name "Pin_8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1254,7 +1370,7 @@
 		)
 		(uuid "ca13970d-17c4-5a8e-8dd6-090d08137591")
 	)
-	(text "Eine USB-C-Buchse für alles: Strom und USB-Daten (HID, MIDI, Seriell, Flashen). Kein Akku (Entscheidung 2026-11-30).\nJ9 = USB-C-Breakout mit 5,1k an CC (z. B. Adafruit 4090) auf Stiftleisten, hochgesetzt hinter den Rückwand-Ausschnitt.\n+5V = VBUS über Polyfuse F1: Logik, Displays, Pico (VBUS und VSYS verbunden; laut Datenblatt erlaubt, wenn USB die einzige Quelle ist).\nVS (LED-Versorgung, TP2) = 12 V aus dem Hochsetzer U6 (Pololu U3V40F12). EN über das 595-Bit VS_EN, ohne Ansteuerung an.\nAbgeschaltet liegt VS auf ca. 5 V (Durchlauf über den Hochsetzer); die LEDs bleiben dann dunkel.\nStrombedarf: bis ca. 1,8 A mit allen LEDs; an einem PC-Anschluss mit 0,5 A begrenzt die Firmware die Helligkeit."
+	(text "Eine USB-C-Buchse für alles: Strom und USB-Daten (HID, MIDI, Seriell, Flashen). Kein Akku (Entscheidung 2026-11-30).\nJ9 = USB-C-Breakout Adafruit 4090 (5,1k an CC) auf 1x8-Buchsenleiste + 2 M2-Abstandshalter 11 mm, Buchse liegt im Rückwand-Ausschnitt.\n+5V = VBUS über Polyfuse F1: Logik, Displays, Pico (VBUS und VSYS verbunden; laut Datenblatt erlaubt, wenn USB die einzige Quelle ist).\nVS (LED-Versorgung, TP2) = 12 V aus dem Hochsetzer U6 (Pololu U3V40F12). EN über das 595-Bit VS_EN, ohne Ansteuerung an.\nAbgeschaltet liegt VS auf ca. 5 V (Durchlauf über den Hochsetzer); die LEDs bleiben dann dunkel.\nStrombedarf: bis ca. 1,8 A mit allen LEDs; an einem PC-Anschluss mit 0,5 A begrenzt die Firmware die Helligkeit."
 		(exclude_from_sim no)
 		(at 30.48 26.67 0)
 		(effects
@@ -1265,7 +1381,7 @@
 		)
 		(uuid "f9bc8085-fc5a-59ff-a905-6b439fc902f0")
 	)
-	(text "USB-C-Breakout (Pinreihenfolge nach Kauf anpassen!)"
+	(text "USB-C-Breakout Adafruit 4090 (Pins laut Eagle-Datei: GND, VBUS, SBU2, CC1, D−, D+, SBU1, CC2)"
 		(exclude_from_sim no)
 		(at 30.48 64.77 0)
 		(effects
@@ -1274,11 +1390,11 @@
 			)
 			(justify left top)
 		)
-		(uuid "16fff3e9-c6ce-5535-b3b5-a68795b19a40")
+		(uuid "f44bc108-a69b-5bd2-989d-fb12839113e5")
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
-		(at 44.45 85.09 0)
+		(lib_id "Connector_Generic:Conn_01x08")
+		(at 44.45 87.63 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1286,23 +1402,23 @@
 		(dnp no)
 		(uuid "33068519-6cfa-5bbd-91db-8071ee303ee1")
 		(property "Reference" "J9"
-			(at 44.45 80.01 0)
+			(at 44.45 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "USB-C-Breakout"
-			(at 44.45 92.71 0)
+		(property "Value" "Adafruit 4090"
+			(at 44.45 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
-			(at 44.45 85.09 0)
+		(property "Footprint" "bsms:Adafruit_4090_USB-C_Breakout"
+			(at 44.45 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1311,7 +1427,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 44.45 85.09 0)
+			(at 44.45 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1319,8 +1435,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 44.45 85.09 0)
+		(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 44.45 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1340,12 +1456,45 @@
 		(pin "4"
 			(uuid "af56e5bd-ba79-5d5c-9259-112f64409c6f")
 		)
+		(pin "5"
+			(uuid "7da72536-a44f-537b-94e6-45a4a02fc55d")
+		)
+		(pin "6"
+			(uuid "29fe6e6e-a907-55ee-8c37-a7af4dad62c8")
+		)
+		(pin "7"
+			(uuid "d4cd6555-a059-5300-ae9d-17e3baaa7ccf")
+		)
+		(pin "8"
+			(uuid "cab23fb1-48af-5f4d-b3d8-c96c486642bc")
+		)
 		(instances
 			(project "bsms-controller"
 				(path "/38612980-847e-5a61-833f-891a31418f38/52af38fb-7de6-5304-8cf2-4d4334d3d81b"
 					(reference "J9")
 					(unit 1)
 				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 39.37 80.01 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "09712421-9d90-5330-bd4f-2ed53045d758")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 39.37 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 	)
@@ -1359,7 +1508,7 @@
 			)
 			(justify right)
 		)
-		(uuid "09712421-9d90-5330-bd4f-2ed53045d758")
+		(uuid "1063850f-6145-5aa1-9a85-3a0a74d290d9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 39.37 82.55 0)
 			(effects
@@ -1370,47 +1519,13 @@
 			)
 		)
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 39.37 85.09 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "1063850f-6145-5aa1-9a85-3a0a74d290d9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 39.37 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 39.37 85.09)
+		(uuid "1d78fe37-c086-5d6a-a571-15cf5e2f70ff")
 	)
-	(global_label "USB_DP"
-		(shape passive)
-		(at 39.37 87.63 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "48103fb4-de7e-581a-9459-48217f07be35")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 39.37 87.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 39.37 87.63)
+		(uuid "092acee6-6bdb-5b2c-bd6e-22ff3de95c72")
 	)
 	(global_label "USB_DM"
 		(shape passive)
@@ -1422,7 +1537,7 @@
 			)
 			(justify right)
 		)
-		(uuid "eefc4d1c-d92a-5855-ab51-67a32da30d11")
+		(uuid "48dea0f8-43ca-5f9f-a318-8676bd4f42a1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 39.37 90.17 0)
 			(effects
@@ -1432,6 +1547,35 @@
 				(hide yes)
 			)
 		)
+	)
+	(global_label "USB_DP"
+		(shape passive)
+		(at 39.37 92.71 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8f575581-0dc4-5f08-b5b1-55aa06284783")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 39.37 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(no_connect
+		(at 39.37 95.25)
+		(uuid "d935f229-ae34-5893-8aed-6054ccd641d0")
+	)
+	(no_connect
+		(at 39.37 97.79)
+		(uuid "ec71a0a7-e25f-52b1-b674-28bd06a96d93")
 	)
 	(symbol
 		(lib_id "Device:Polyfuse")
@@ -1653,7 +1797,7 @@
 			)
 		)
 	)
-	(text "Hochsetzer 5 V → 12 V, Pololu U3V40F12 (Pinreihenfolge nach Kauf anpassen!)"
+	(text "Hochsetzer 5 V → 12 V, Pololu U3V40F12 (Pins von oben: EN, VIN, VIN, GND, GND, VOUT)"
 		(exclude_from_sim no)
 		(at 139.7 64.77 0)
 		(effects
@@ -1689,7 +1833,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+		(property "Footprint" "bsms:Pololu_U3V40Fx"
 			(at 160.02 87.63 0)
 			(effects
 				(font
@@ -1743,7 +1887,7 @@
 			)
 		)
 	)
-	(global_label "+5V"
+	(global_label "VS_EN"
 		(shape passive)
 		(at 154.94 82.55 180)
 		(fields_autoplaced yes)
@@ -1785,7 +1929,7 @@
 			)
 		)
 	)
-	(global_label "GND"
+	(global_label "+5V"
 		(shape passive)
 		(at 154.94 87.63 180)
 		(fields_autoplaced yes)
@@ -1827,7 +1971,7 @@
 			)
 		)
 	)
-	(global_label "VS"
+	(global_label "GND"
 		(shape passive)
 		(at 154.94 92.71 180)
 		(fields_autoplaced yes)
@@ -1848,7 +1992,7 @@
 			)
 		)
 	)
-	(global_label "VS_EN"
+	(global_label "VS"
 		(shape passive)
 		(at 154.94 95.25 180)
 		(fields_autoplaced yes)

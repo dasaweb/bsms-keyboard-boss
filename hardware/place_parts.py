@@ -16,6 +16,12 @@ import sys
 
 import pcbnew
 
+try:  # KiCad-Asserts sonst als Windows-Dialog, der das Skript anhält
+    import wx
+    wx.DisableAsserts()
+except Exception:
+    pass
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kicadlib as k  # noqa: E402
 
@@ -33,12 +39,12 @@ PLACE = {
     "H1": (9.0, 86.5, 0), "H2": (100.0, 86.5, 0), "H3": (31.0, 9.5, 0), "H4": (78.0, 9.5, 0),
     # vorne: Wannenstecker, Öffnung nach vorn, Pin 1 rechts, mittig
     "J1": (93.87, 152.4, 270),
-    # hinten Mitte: USB-C-Breakout auf Stiftleisten (Buchse zeigt nach hinten in den Ausschnitt)
-    "J9": (50.69, 22.0, 90),
+    # hinten Mitte: USB-C-Breakout (Adafruit 4090), Buchse bündig mit der Hinterkante, liegt im Ausschnitt
+    "J9": (54.5, 11.43, 0),
     "F1": (38.0, 30.0, 0), "C11": (50.0, 32.0, 0),
     "R21": (8.0, 30.0, 0), "R22": (8.0, 34.0, 0), "C7": (8.0, 39.0, 0),
     # Hochsetzer 12 V rechts hinten
-    "U6": (78.0, 28.0, 90), "C9": (72.0, 36.0, 0), "C8": (88.0, 36.0, 0),
+    "U6": (72.0, 32.0, 0), "C9": (66.0, 40.0, 0), "C8": (88.0, 40.0, 0),
     # hinterer Streifen: Qwiic links, MIDI rechts
     "J2": (12.0, 6.0, 90), "J3": (86.0, 6.5, 0),
     "R16": (90.0, 15.0, 0), "R17": (90.0, 19.0, 0),
@@ -49,7 +55,7 @@ PLACE = {
     # Encoder-Kabel links
     "J4": (5.0, 95.0, 270),
     # Summer rechts
-    "BZ1": (95.5, 112.0, 0), "Q1": (88.0, 118.0, 0), "R20": (95.0, 121.0, 0), "D1": (107.0, 96.0, 270),
+    "BZ1": (95.5, 112.0, 0), "Q1": (83.5, 118.0, 0), "R20": (95.0, 121.0, 0), "D1": (107.0, 96.0, 270),
     # Schieberegister vor dem Stecker
     "U1": (56.0, 128.5, 0), "U2": (67.0, 128.5, 0), "U3": (78.0, 128.5, 0), "U4": (89.0, 128.5, 0),
     "C3": (56.0, 124.0, 0), "C4": (67.0, 124.0, 0), "C5": (78.0, 124.0, 0), "C6": (89.0, 124.0, 0),
@@ -100,7 +106,8 @@ def main():
             continue
         fpid = str(k.find(c, "footprint")[1])
         lib, name = fpid.split(":")
-        fp = pcbnew.FootprintLoad(os.path.join(FPBASE, lib + ".pretty"), name)
+        base = os.path.dirname(os.path.abspath(board_file)) if lib == "bsms" else FPBASE
+        fp = pcbnew.FootprintLoad(os.path.join(base, lib + ".pretty"), name)
         fp.SetFPID(pcbnew.LIB_ID(lib, name))
         fp.SetReference(ref)
         fp.SetValue(str(k.find(c, "value")[1]))
