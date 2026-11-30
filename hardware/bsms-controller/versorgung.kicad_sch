@@ -744,165 +744,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:D_Schottky"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "D"
-				(at 0 2.54 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "D_Schottky"
-				(at 0 -2.54 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Schottky diode"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "diode Schottky"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "D_Schottky_0_1"
-				(polyline
-					(pts
-						(xy -1.905 0.635)
-						(xy -1.905 1.27)
-						(xy -1.27 1.27)
-						(xy -1.27 -1.27)
-						(xy -0.635 -1.27)
-						(xy -0.635 -0.635)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 1.27)
-						(xy 1.27 -1.27)
-						(xy -1.27 0)
-						(xy 1.27 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0)
-						(xy -1.27 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "D_Schottky_1_1"
-				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
-					(name "K"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 0 180)
-					(length 2.54)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C_Polarized"
 			(pin_numbers
 				(hide yes)
@@ -1194,6 +1035,165 @@
 						)
 					)
 					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:D_Schottky"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_Schottky"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Schottky diode"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "diode Schottky"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "D_Schottky_0_1"
+				(polyline
+					(pts
+						(xy -1.905 0.635)
+						(xy -1.905 1.27)
+						(xy -1.27 1.27)
+						(xy -1.27 -1.27)
+						(xy -0.635 -1.27)
+						(xy -0.635 -0.635)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27)
+						(xy 1.27 -1.27)
+						(xy -1.27 0)
+						(xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0)
+						(xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_Schottky_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1501,7 +1501,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Versorgung: Akku 3S (3 × 18650), Laden über USB-C-Modul, 12-V-Buchse, Ein/Aus, 5 V"
+	(text "Versorgung: Akku 3S (3 × 18650), Laden über USB-C-Modul, Ein/Aus, 5 V"
 		(exclude_from_sim no)
 		(at 30.48 20.32 0)
 		(effects
@@ -1513,7 +1513,7 @@
 		)
 		(uuid "3d60f911-5695-5251-aad5-d6da0f00bf10")
 	)
-	(text "BMS mit Low-Side-Schaltern: GND der Schaltung = P− des BMS, BAT_N (Minus der Zellen) geht nur ans BMS.\nLademodul (IP2326, USB-C) an P+/P−. 12-V-Netzteil und Akku per Schottky-ODER auf SYS_IN.\nEin/Aus schaltet SYS (Last), der Lader bleibt aktiv. SYS speist VS des Display-Boards direkt.\nD4 hinter dem 5-V-Regler verhindert Rückspeisung, wenn nur USB steckt."
+	(text "BMS mit Low-Side-Schaltern: GND der Schaltung = P− des BMS, BAT_N (Minus der Zellen) geht nur ans BMS.\nLademodul (IP2326, USB-C) an P+/P−. Akku über Polyfuse F1 auf SYS_IN (keine 12-V-Buchse, Entscheidung 2026-11-30).\nEin/Aus schaltet SYS (Last), der Lader bleibt aktiv. SYS speist VS des Display-Boards direkt.\nD4 hinter dem 5-V-Regler verhindert Rückspeisung, wenn nur USB steckt."
 		(exclude_from_sim no)
 		(at 30.48 26.67 0)
 		(effects
@@ -2180,127 +2180,7 @@
 			)
 		)
 	)
-	(text "12-V-Buchse (Abdeckplatte)"
-		(exclude_from_sim no)
-		(at 224.79 54.61 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "7da1431d-9815-58e5-8f94-89f69d3ac108")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 240.03 78.74 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "178a4905-8c97-5346-9f8d-7cc8812b785f")
-		(property "Reference" "J7"
-			(at 240.03 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "DC 12V"
-			(at 240.03 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-			(at 240.03 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 240.03 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 240.03 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "62cd7b88-dd0c-5de9-b09c-f3fde3e20070")
-		)
-		(pin "2"
-			(uuid "96899891-e20d-58da-a7e2-0a0927072ecb")
-		)
-		(instances
-			(project "bsms-controller"
-				(path "/38612980-847e-5a61-833f-891a31418f38/52af38fb-7de6-5304-8cf2-4d4334d3d81b"
-					(reference "J7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "DC_IN"
-		(shape passive)
-		(at 234.95 78.74 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7e55e3cc-a3bc-5de8-9093-ffb27271d5ca")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 234.95 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape passive)
-		(at 234.95 81.28 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "86509293-170d-5b2c-91f8-c7c6713de691")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 234.95 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(text "Sicherung und ODER-Dioden"
+	(text "Sicherung im Lastzweig"
 		(exclude_from_sim no)
 		(at 30.48 105.41 0)
 		(effects
@@ -2309,7 +2189,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "10897939-b1a0-5a9f-83a0-5da0432970f6")
+		(uuid "b749d20a-2ded-5fbb-8f97-f444a58ffd43")
 	)
 	(symbol
 		(lib_id "Device:Polyfuse")
@@ -2399,7 +2279,7 @@
 			)
 		)
 	)
-	(global_label "BAT_F"
+	(global_label "SYS_IN"
 		(shape passive)
 		(at 53.34 124.46 0)
 		(fields_autoplaced yes)
@@ -2412,224 +2292,6 @@
 		(uuid "0bed3292-5776-5326-89c5-2a06a4c273ac")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 53.34 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 74.93 124.46 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "cfbcba29-6b55-5f27-ac64-64add2cca8ec")
-		(property "Reference" "D2"
-			(at 74.93 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1N5822"
-			(at 74.93 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_THT:D_DO-201AD_P15.24mm_Horizontal"
-			(at 74.93 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 74.93 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Schottky diode"
-			(at 74.93 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f79d3362-0b44-5b2b-ad29-3f014f7f5451")
-		)
-		(pin "2"
-			(uuid "6edbe4c5-9e3e-5ac5-a329-a25c27fdfbcc")
-		)
-		(instances
-			(project "bsms-controller"
-				(path "/38612980-847e-5a61-833f-891a31418f38/52af38fb-7de6-5304-8cf2-4d4334d3d81b"
-					(reference "D2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "SYS_IN"
-		(shape passive)
-		(at 78.74 124.46 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "0cf85e32-cb98-5d5a-b869-d1a86de02719")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 78.74 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "BAT_F"
-		(shape passive)
-		(at 71.12 124.46 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d7f23458-00a8-52d0-bcc0-eb6bc23dd343")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 71.12 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 74.93 137.16 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "7f31189f-2f9a-5903-99a6-5559ec2d5a5f")
-		(property "Reference" "D3"
-			(at 74.93 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1N5822"
-			(at 74.93 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_THT:D_DO-201AD_P15.24mm_Horizontal"
-			(at 74.93 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 74.93 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Schottky diode"
-			(at 74.93 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "499101d0-a24a-5cfc-8875-b36c0a9969d1")
-		)
-		(pin "2"
-			(uuid "c7bfcfab-c68d-5578-af7a-0c88ff9add08")
-		)
-		(instances
-			(project "bsms-controller"
-				(path "/38612980-847e-5a61-833f-891a31418f38/52af38fb-7de6-5304-8cf2-4d4334d3d81b"
-					(reference "D3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "SYS_IN"
-		(shape passive)
-		(at 78.74 137.16 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "da10c2bf-6edb-5d17-83fc-8048f9940b78")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 78.74 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "DC_IN"
-		(shape passive)
-		(at 71.12 137.16 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "5eaf62f1-ef77-5981-9f0a-d1c5c609968f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 71.12 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)

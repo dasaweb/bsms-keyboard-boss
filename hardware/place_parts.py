@@ -35,8 +35,8 @@ PLACE = {
     "J1": (93.87, 152.4, 270),
     # Akku: 3 Halter quer, hinten
     "BT1": (54.5, 23.0, 0), "BT2": (54.5, 45.0, 0), "BT3": (54.5, 67.0, 0),
-    # hinterer Streifen: Kabel zur Abdeckplatte (Lader, 12 V, Schalter), Qwiic, MIDI
-    "J2": (12.0, 6.0, 90), "J6": (37.0, 6.5, 0), "J7": (47.0, 6.5, 0), "J8": (57.0, 6.5, 0),
+    # hinterer Streifen: Kabel zur Abdeckplatte (Lader, Schalter), Qwiic, MIDI
+    "J2": (12.0, 6.0, 90), "J6": (42.0, 6.5, 0), "J8": (55.0, 6.5, 0),
     "J3": (86.0, 6.5, 0),
     # rechts neben dem Akku: MIDI-Widerstände, BMS
     "R16": (101.5, 15.0, 270), "R17": (105.0, 15.0, 270), "J5": (103.5, 32.0, 270),
@@ -45,7 +45,7 @@ PLACE = {
     # Pico waagerecht, Antenne am linken Rand, USB rechts
     "A1": (51.2, 100.33, 270),
     # Versorgung rechts vorne
-    "D2": (60.0, 91.0, 0), "D3": (60.0, 97.0, 0), "D4": (60.0, 103.0, 0),
+    "D4": (60.0, 97.0, 0),
     "U5": (84.0, 88.0, 0), "C9": (92.0, 92.0, 0), "C10": (92.0, 100.0, 0), "D1": (107.0, 92.0, 270),
     "F1": (58.5, 110.0, 0), "C8": (69.0, 111.0, 0), "C11": (79.0, 111.0, 0),
     # Summer

@@ -231,6 +231,8 @@ Noch freie Adern ohne Funktion: **P26 (D45)** und **P02** (nicht angeschlossen).
 | 4 | +5 V | **D20 (OUTPUT HIGH, Notlösung)**, besser 5V bzw. ICSP Pin 2 |
 | 5 | Ch B | **D21** |
 
+Kabel (Nutzer, 2026-11-30): 4 Adern, am alten Board an TP10–TP13 angelötet. Rot = Pin 1 (GND, am alten Board TP13), auf Pin 2 (NC) liegt keine Ader, dann grau = Pin 3 (Ch A), grau = Pin 4 (+5 V), grau = Pin 5 (Ch B). Länge 200 mm. Auf der Zielplatine: J4 (JST-XH 4) = 1 GND, 2 A, 3 +5 V, 4 B.
+
 Stand 2026-10-14: Es war keine 5-V-Buchse mehr frei, deshalb versorgt der Sketch `keys` den Encoder über D20. Ch B liegt auf D21 (auch interruptfähig). Gemessen: 4,6 V am Encoder (Pin 4) bei Versorgung über D20. Für eine eigene Platine eine richtige 5-V-Versorgung vorsehen.
 
 ## LED-Matrix (2026-10-12, TP2 = VS an VIN ca. 8,6 V)

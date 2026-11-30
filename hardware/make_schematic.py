@@ -353,9 +353,9 @@ def sheet_pico(sh):
 # Blatt 5: Versorgung und Akku
 # ============================================================================
 def sheet_power(sh):
-    sh.text("Versorgung: Akku 3S (3 × 18650), Laden über USB-C-Modul, 12-V-Buchse, Ein/Aus, 5 V", 30, 20, 2.5, True)
+    sh.text("Versorgung: Akku 3S (3 × 18650), Laden über USB-C-Modul, Ein/Aus, 5 V", 30, 20, 2.5, True)
     sh.text("BMS mit Low-Side-Schaltern: GND der Schaltung = P− des BMS, BAT_N (Minus der Zellen) geht nur ans BMS.\n"
-            "Lademodul (IP2326, USB-C) an P+/P−. 12-V-Netzteil und Akku per Schottky-ODER auf SYS_IN.\n"
+            "Lademodul (IP2326, USB-C) an P+/P−. Akku über Polyfuse F1 auf SYS_IN (keine 12-V-Buchse, Entscheidung 2026-11-30).\n"
             "Ein/Aus schaltet SYS (Last), der Lader bleibt aktiv. SYS speist VS des Display-Boards direkt.\n"
             "D4 hinter dem 5-V-Regler verhindert Rückspeisung, wenn nur USB steckt.", 30, 27)
 
@@ -370,13 +370,8 @@ def sheet_power(sh):
     sh.text("Lademodul IP2326 (OUT+, OUT-)", 170, 55)
     sh.part("J6", "Connector_Generic:Conn_01x02", "Lader IP2326", fp_xh(2), 185, 78.74, 0,
             {"1": "BAT_P", "2": "GND"})
-    sh.text("12-V-Buchse (Abdeckplatte)", 225, 55)
-    sh.part("J7", "Connector_Generic:Conn_01x02", "DC 12V", fp_xh(2), 240, 78.74, 0, {"1": "DC_IN", "2": "GND"})
-
-    sh.text("Sicherung und ODER-Dioden", 30, 105)
-    sh.part("F1", "Device:Polyfuse", "MF-RG300", FP_FUSE, 50, 125, 90, {"1": "BAT_P", "2": "BAT_F"})
-    sh.part("D2", "Device:D_Schottky", "1N5822", FP_D5822, 75, 125, 180, {"A": "BAT_F", "K": "SYS_IN"})
-    sh.part("D3", "Device:D_Schottky", "1N5822", FP_D5822, 75, 137.16, 180, {"A": "DC_IN", "K": "SYS_IN"})
+    sh.text("Sicherung im Lastzweig", 30, 105)
+    sh.part("F1", "Device:Polyfuse", "MF-RG300", FP_FUSE, 50, 125, 90, {"1": "BAT_P", "2": "SYS_IN"})
 
     sh.text("Ein/Aus (Kippschalter in der Abdeckplatte)", 110, 105)
     sh.part("J8", "Connector_Generic:Conn_01x02", "Schalter", fp_xh(2), 125, 128.27, 0, {"1": "SYS_IN", "2": "SYS"})

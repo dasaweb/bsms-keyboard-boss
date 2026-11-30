@@ -28,8 +28,8 @@ for i, outs in enumerate(m.SR_OUT):
     ist = [pinnet.get((u, str(p))) for p in (15, 1, 2, 3, 4, 5, 6, 7)]
     if ist != outs:
         print(u, "Ausgänge", ist); fehler += 1
-pol = {("D1", "1"): "+5V", ("D1", "2"): "BUZ_C", ("D2", "2"): "BAT_F", ("D2", "1"): "SYS_IN",
-       ("D3", "2"): "DC_IN", ("D3", "1"): "SYS_IN", ("D4", "2"): "5V_REG", ("D4", "1"): "+5V",
+pol = {("D1", "1"): "+5V", ("D1", "2"): "BUZ_C", ("F1", "1"): "BAT_P", ("F1", "2"): "SYS_IN",
+       ("D4", "2"): "5V_REG", ("D4", "1"): "+5V",
        ("C2", "1"): "SYS", ("C8", "1"): "SYS", ("C9", "1"): "SYS", ("C10", "1"): "5V_REG", ("C11", "1"): "+5V",
        ("BT1", "2"): "BAT_N", ("BT3", "1"): "BAT_P", ("Q1", "3"): "GND", ("Q1", "2"): "BUZ_B",
        ("U5", "1"): "SYS", ("U5", "3"): "5V_REG"}
