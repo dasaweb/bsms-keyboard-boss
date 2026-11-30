@@ -312,3 +312,45 @@ Nach Löschen (P55) und k Takten (P56) mit Übernahme (P57) leuchten die ersten 
 | unten | LED11 ⊓, LED12 ⊓, LED13 MIS, LED14 Y (Pfeil →) | Bargraph LED26 „REFL“ | LED15 Z (Pfeil ←), LED16 ⊓, LED17 ⊓, LED18 MIS |
 
 Darunter auf der Blende: links das Fenster „SAMPLE / SPIN MEAS.“ (HDSP-Display), rechts ein zweites Fenster.
+
+## Zielplatine Rev 1: Pico-2-W-Belegung (Entwurf 2026-11-30)
+
+Ersetzt das alte Controllerboard. Konzept und Begründung in `CLAUDE.md` unter „Zielplatine Rev 1“. Alle P-Nummern sind gegen die Pin-Tabellen in `arduino/keys/keys.ino` geprüft (korrigierte Zählung). Die Zuordnung darf beim Routing noch getauscht werden.
+
+**GPIO des Pico 2 W** (26 nutzbar; GP23/24/25/29 belegt der Funkchip). Alle 26 sind belegt:
+
+| GPIO | Signal | Ader(n) | Richtung | Hinweis |
+|---|---|---|---|---|
+| GP0–GP7 | Display D0–D7 | P38, P37, P36, P35, P34, P33, P32, P30 | Aus | 3,3 V reichen (HDSP TTL, VIH 2,0 V); /RD bleibt HIGH |
+| GP8–GP13 | Tasten-Spalte 1–6 | P45, P44, P43, P42, P41, P40 | Ein | Pull-up auf dem Board (5 V), 1 kΩ in Serie |
+| GP14 | CHAN. SELECT | P59 | Ein | 1 kΩ in Serie |
+| GP15 | TRANS. P-DOWN | P58 | Ein | 1 kΩ in Serie |
+| GP16 / GP17 | Encoder A / B | Encoder Pin 3 / 5 | Ein | 1 kΩ in Serie |
+| GP18 | SRCLK der eigenen 595 | – | Aus | SPI0 SCK |
+| GP19 | SER der eigenen 595 | – | Aus | SPI0 TX |
+| GP20 / GP21 | I²C0 SDA / SCL | Qwiic-Leiste | bidir. | 4,7 kΩ auf 3,3 V |
+| GP22 | RCLK der eigenen 595 | – | Aus | |
+| GP26 | MIDI-OUT | DIN Pin 5 (über 10 Ω) | Aus | PIO-UART, 31 250 Bd; nicht 5-V-tolerant |
+| GP27 | /OE der eigenen 595 | – | Aus | 10 kΩ auf 3,3 V: beim Start alles hochohmig |
+| GP28 (ADC2) | Spannung SYS bzw. Akku | Teiler 100k/22k | Analog | 12,6 V → 2,27 V |
+
+**Eigene 74HCT595-Kette** (4 Chips = 32 Bit, VCC 5 V). Die Reihenfolge der Bits wird beim Routing festgelegt:
+
+| Gruppe | Bits | Adern |
+|---|---|---|
+| Zeilen (HIGH = Zeile aktiv) | 7 | P16, P14, P12, P10, P08, P06, P04 |
+| LED-Bus (HIGH = an) | 6 | P46, P47, P48, P49, P50, P51 |
+| Router-Kette | 5 | P28 (/OE, auch 245), P56 (SRCLK), P57 (RCLK), P60 (DLED), P55 (/SRCLR) |
+| Display-Adresse | 5 | A0–A4 = P24, P25, P27, P29, P31 |
+| Display-Steuerung | 6 | /CE DIS1 = P18, /CE DIS2 = P20, /WR = P54, /RD = P53, /FL = P22, /RST = P39 |
+| Summer (aktiv, über BC337) | 1 | – |
+| Reserve | 2 | – |
+
+- Zusätzlich je 10 kΩ nach 5 V an P28, P18, P20 und P54. Damit bleibt alles dunkel und kein Display angewählt, solange die eigenen 595 hochohmig sind.
+- Unbekannte Adern P02, P26 und P52 (TP1) gehen auf Testpads.
+
+**Versorgung:**
+- P11/P13/P15 (TP3) = 5 V
+- P17/P19/P21/P23 (TP2) = VS = SYS (9–12,6 V)
+- P01/03/05/07/09 (JU1) und P61–P64 (JU2) = GND
+- Encoder: Pin 4 = 5 V, Pin 1 = GND

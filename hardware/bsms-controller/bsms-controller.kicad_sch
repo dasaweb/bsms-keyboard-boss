@@ -1,0 +1,19 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "4d6057d3-54ca-416d-9ea1-50496206828a")
+	(paper "A3")
+	(title_block
+		(title "BSMS Keyboard Controller Rev 1")
+		(company "bsms-keyboard-boss")
+		(comment 1 "Ersatz fuer das alte Controllerboard Z4P2845C, Pico 2 W")
+	)
+	(lib_symbols)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

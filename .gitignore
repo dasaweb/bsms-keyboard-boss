@@ -2,3 +2,9 @@
 Fotos/
 __pycache__/
 *.pyc
+
+# KiCad: Sicherungen, Sperr- und Cachedateien, lokale Ansichtseinstellungen
+*-backups/
+*.lck
+fp-info-cache
+*.kicad_prl

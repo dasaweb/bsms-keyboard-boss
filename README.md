@@ -21,7 +21,7 @@ Die **gesamte Bedienhardware läuft** am Arduino Mega mit der Demo-Firmware `ard
 | 2 × HDSP-2112 (16 Zeichen): Text, Umlaute, Pixel-Emojis, Animation, Helligkeit, Uhr | ✅ |
 | Optischer Drehregler S1-256-BM6 (1024 Schritte/Umdrehung) | ✅ |
 | USB-HID / MIDI | ⏳ geplant |
-| Eigene Platine | ⏳ geplant |
+| Eigene Platine (Pico 2 W, Akku, MIDI-DIN) | 🛠️ im Entwurf |
 
 Dazu gibt es eine grafische Oberfläche (`tools/keyboard_gui.py`). Sie spiegelt Tasten, LEDs, Displays und den Drehregler in Echtzeit. Ein Mausklick wirkt wie ein Tastendruck, ein Klick auf eine Router-LED oder ein Bar-Segment schaltet es um, und über ein Eingabefeld lässt sich Text auf die Displays schicken.
 
@@ -195,43 +195,28 @@ Noch ohne bekannte Funktion: **P26** (D45) und **P02** (nicht angeschlossen).
 
 ## Wie geht es weiter?
 
-Ziel ist ein kompaktes Gerät, das ins vorhandene Gehäuse passt. Es soll sich am PC als **USB-HID und/oder USB-MIDI** melden und per USB geflasht werden.
+Ziel ist ein kompaktes Gerät, das ins vorhandene Gehäuse passt. Es soll sich am PC als **USB-HID und/oder USB-MIDI** melden, per USB geflasht werden und per WLAN z. B. Home Assistant bedienen.
 
-**Favorit: Raspberry Pi Pico 2 W auf einer eigenen Platine**
+**Entschieden (2026-11-30): eigene Platine mit Raspberry Pi Pico 2 W**, gleich groß wie das alte Controllerboard (168 × 109 mm) und an denselben Stellen verschraubt.
 
-- Ein Anschluss mit **47 Leitungen** würde die 26 GPIO des Pico sprengen. Mit zwei Kniffen reichen **22 GPIO**:
-  - /RD und /FL der Displays sowie /SRCLR der Kette fest auf HIGH, /RST per RC-Glied.
-  - **3 × 74HCT595** auf der Platine dienen gleichzeitig als Pegelwandler (3,3 V → 5 V) und als Port-Erweiterung. Sie übernehmen Zeilen, LED-Bus, Kettensignale sowie Display-Adressen und /CE.
-- Direkt am Pico bleiben Display-Daten + /WR (TTL-Eingänge, 3,3 V reichen), Tasten-Spalten, Direkttasten und der Encoder.
-- **Es muss der RP2350 sein** (Pico 2), weil seine Eingänge 5-V-tolerant sind, nicht der RP2040.
-- Der Pico 2 W bringt USB-HID, USB-MIDI und Seriell gleichzeitig mit, dazu Bluetooth-MIDI/-HID und WLAN, z. B. für die Uhrzeit per NTP.
-
-**Alternativen**
-
-- Arduino Mega + **HoodLoader2** auf dem USB-Chip ATmega16U2: HID + MIDI ohne neue Hardware.
-- Mega + ESP32-S3 als USB/Bluetooth/WLAN-Brücke.
-- RP2350B-Modul (48 GPIO) mit Pegelwandlern.
-- Zum schnellen Ausprobieren: ein PC-Programm, das die serielle Ausgabe in MIDI umsetzt.
+- Das Board braucht **43 Leitungen**, der Pico 2 W hat **26 GPIO**. Deshalb liefern **4 × 74HCT595** auf der Platine 32 Ausgänge mit 5-V-Pegel. Sie sind zugleich Pegelwandler (3,3 V → 5 V) und Port-Erweiterung, und sie belegen nur 4 GPIO.
+- Direkt am Pico bleiben die Display-Daten (TTL-Eingänge, 3,3 V reichen), die Tasten-Spalten, die Direkttasten und der Encoder.
+- **Es muss der RP2350 sein** (Pico 2), nicht der RP2040. Laut Datenblatt vertragen seine GPIO0–25 bis 5,5 V, solange er versorgt ist. Die ADC-Pins GPIO26–29 vertragen das nicht.
+- **Akku:** 3 × 18650 in Reihe (3S, 9–12,6 V). Das passt direkt zur LED-Versorgung, das Original hatte 10,9 V. Geladen wird über USB-C mit einem fertigen Lademodul, dazu kommt ein BMS mit Balancer. Laufzeit typisch ca. 10 h.
+- **Extras:** MIDI-DIN-Ausgang (im Loch des alten Reset-Tasters), Summer, I²C/Qwiic-Anschluss für Sensoren, Messung der Akkuspannung.
+- **Bauteile bedrahtet** (THT), von Hand lötbar.
+- Die Pin-Belegung steht in [`PINOUT.md`](PINOUT.md) unter „Zielplatine Rev 1“, die Begründungen in [`CLAUDE.md`](CLAUDE.md).
 
 **Smarthome:** Die Tastatur eignet sich auch als **Home-Assistant-/MQTT-Bedienteil**:
 - Tasten schalten Lichter und Szenen, ihre LEDs zeigen den echten Zustand.
 - Das Drehrad dimmt oder regelt.
 - Das Display zeigt Uhrzeit, Temperaturen und Nachrichten, die Bargraphs Pegel wie PV-Leistung und Verbrauch.
 - Per MQTT-Discovery erscheinen alle Elemente automatisch in Home Assistant.
-- Prototyp: eine Python-Brücke Seriell ↔ MQTT. Endausbau: Pico 2 W direkt per WLAN.
 
-**MIDI:** USB-MIDI ist am einfachsten und braucht keinen Treiber. Ein klassischer 5-poliger DIN-Ausgang ist mit UART + 2 Widerständen nebenbei möglich.
-
-**Platine (KiCad)** mit:
-- Controller-Modul und 3 × 74HCT595
-- 2×32-Wannenstecker für das Flachbandkabel (Raster 2,54 mm, gemessen)
-- 4-poliger Encoder-Leiste
-- Versorgung: 12-V-Netzteil (≥ 1 A) → Step-Down auf 5 V (≥ 1 A) für Logik und Displays, LED-Versorgung VS direkt aus 12 V
-
-Strom und Rastermaß sind gemessen (siehe oben). Vor dem Layout noch offen:
-- Controller festlegen und 5-V-Toleranz der RP2350-Eingänge im Datenblatt prüfen
-- Platz im Gehäuse, Lage der Buchsen und Steckertyp am Encoder-Kabel ausmessen
-- fliegender Test mit einem Pico 2
+**Nächste Schritte:**
+1. Schaltplan in KiCad (`hardware/bsms-controller/`). Kontur, Befestigungslöcher und die gemessenen Lagen von Stecker, Rückwand-Ausschnitt und Akku-Zone sind schon angelegt.
+2. Layout, Platine fertigen lassen, von Hand bestücken.
+3. Firmware `keys` auf den Pico portieren: USB-HID, USB-MIDI, MIDI-DIN, WLAN/MQTT.
 
 ## Verzeichnis
 
@@ -243,6 +228,7 @@ Strom und Rastermaß sind gemessen (siehe oben). Vor dem Layout noch offen:
 - `tools/`: Python-Werkzeuge (Windows-Python mit pyserial)
   - `keyboard_gui.py` = grafische Oberfläche
   - interaktive Messprogramme wie `pin_tracer.py`, `router_brute.py`, `led_finder.py`, `led_test.py`, `matrix_finder.py`
+- `hardware/`: Zielplatine (KiCad-Projekt `bsms-controller`, Skript für Kontur und Löcher)
 - `logs/`: Mitschnitte der Messläufe
 - `Fotos_web/`: Fotos der geöffneten Tastatur (verkleinert)
 - `Manuals/`: Original-Handbücher von Bruker/Spectrospin (BSMS User Manual, BSMS und BSMS/2 Mainframe Technical Manual, BSMS Shim Manual, B-HPCU User Manual)

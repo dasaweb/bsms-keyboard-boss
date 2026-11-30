@@ -53,6 +53,7 @@ Prioritäten:
 - `tools/led_test.py`: kompletter LED-Test mit Sketch `led_test` (TP2 an VIN). Schritt 1–40: 595-Kette mit k Einsen gefüllt (es kommt jeweils eine LED dazu). Schritt 41–82: jede Matrix-LED einzeln. Das Programm zeigt an, welche LED erwartet wird. Tasten: Leertaste = weiter, b = zurück, a = Automatik, f = fehlt vermerken.
 - `tools/router_brute.py`: Brute-Force-Suche nach einem Weg, Router-LEDs einzeln zu schalten (braucht `router_brute`, TP2 an VIN). Modus `wackel [k …]` (Vorgabe 40 und 0) läuft automatisch: Kette mit k Einsen füllen, dann flackert jede Ader 2 s lang mit 4 Hz. Der Nutzer drückt nur eine Taste, wenn oben etwas flackert. Vermerkt werden die aktuelle und die vorige Ader, am Ende folgt ein Einzel-Nachtest der Verdächtigen. Zur Probe flackert am Anfang P28. Modus `zufall [ms]`: Zufallsfolgen auf P28/P55/P56/P57; der Nutzer drückt eine Taste, sobald ein Muster mit Lücke leuchtet. Modus `einzeln [ms]`: jede der 40 Kettenpositionen allein über DLED (P60 an D14), mit Anzeige der erwarteten LED.
 - `logs/`: Mitschnitte der Messläufe, benannt nach Datum und Sketch.
+- `hardware/`: Zielplatine. `hardware/bsms-controller/` ist das KiCad-Projekt, `hardware/make_outline.py` erzeugt Platinenkontur und Löcher (mit KiCads `python.exe` aufrufen). `bsms-controller.step` ist der 3D-Export für FreeCAD.
 - `arduino/`: Arduino-Sketches, ein Ordner pro Sketch.
   - `pin_tracer/`: zieht jede Ader 5× kurz auf ihren Gegenpegel und liest dabei die Messspitze D13 (immer INPUT_PULLUP, treibt nie). Antwort `T <ruhe> P<nr>+ … E` (+ = folgt, - = invertiert, ! = Konflikt).
   - `display_test/`: erster Schreibtest der HDSP-2112. Beim Start: Reset, Helligkeit 40 %, Text „DIS1 ok“/„DIS2 ok“. Befehle `1<text>`/`2<text>` (bis 8 Zeichen), `H<0-7>` Helligkeit (0 = 100 %), `X` Selbsttest, `R` Reset. TP2 wird nicht gebraucht.
@@ -75,6 +76,7 @@ Claude Code läuft in WSL. Das Projekt liegt bewusst auf `C:` (`/mnt/c/...`), da
   - Ports anzeigen: `arduino-cli.exe board list`
   - Windows-Programme erwarten Windows-Pfade, also mit `wslpath -w` umwandeln.
 - Windows-Python (z. B. mit pyserial) zum Mitlesen der seriellen Ausgabe: `/mnt/c/Users/wbd/AppData/Local/Programs/Python/Python313/python.exe`
+- KiCad 9.0 (Windows): `/mnt/c/Users/wbd/AppData/Local/Programs/KiCad/9.0/bin/` mit `kicad-cli.exe` (DRC/ERC, Export) und `python.exe` (KiCad-Python mit pcbnew-API für Skripte). Pfade mit `wslpath -w` übergeben.
 - Der COM-Port ist nur von einem Programm gleichzeitig nutzbar. Den seriellen Monitor der Arduino IDE also schließen, bevor wir hochladen oder mitlesen.
 
 ## Hardware-Fakten (aus Handbuch und Fotos)
@@ -272,14 +274,15 @@ Anlass: Der Nutzer und ein Kollege sind sicher, dass im Originalbetrieb einzelne
 - **Stand 2026-10-13:** Die Displays sind fertig. Der Sketch `keys` steuert jetzt das komplette Board: Tasten, alle LEDs, beide Displays mit Text, Umlauten, Pixel-Emojis, Animation und Helligkeit. Der Nutzer ist begeistert („Hammer“).
 - **Stand 2026-10-14:** Auch der **Encoder läuft** (A = D19, B = D21, Versorgung als Notlösung über D20 mit 4,6 V gemessen; die Richtung ist korrigiert, 1024 Schritte pro Umdrehung bestätigt). Dazu kamen die Uhr (DIFF. MODE), Umlaute und Pixel-Emojis per UDC sowie das Männchen am Drehrad. **Damit funktioniert die gesamte Bedienhardware.**
 - **Stand Sitzungsende 2026-10-23:** Die gesamte Bedienhardware ist frei ansteuerbar, jetzt auch jede Router-LED und jedes Bar-Segment (P60 = DLED an D14). Auf dem Mega: `keys`. Verdrahtung wie in `PINOUT.md` „versorgt“, aber P60 an D14 und P02 abgesteckt; 12-V-Netzteil (das 9-V-Netzteil ist defekt), P17 an VIN. **Nächster Schritt (ab 2026-10-26 geplant): Hardwareentwurf der Zielplatine** (siehe „Planung Zielhardware“; vorher Strom messen und Rastermaß prüfen).
+- **Stand 2026-11-30:** Hardware entschieden: Pico 2 W, 4 × 74HCT595, 3S-Akku, MIDI-DIN, Summer, Qwiic, alles möglichst THT (siehe „Zielplatine Rev 1“). 5-V-Toleranz im RP2350-Datenblatt geprüft. Mechanik aus Nutzerangaben und Fotos des alten Controllerboards übernommen. KiCad-Projekt `hardware/bsms-controller/` mit Kontur und Befestigungslöchern angelegt, DRC fehlerfrei. Messschieber-Werte M1–M20 eingetragen (Messblatt-Artifact). **Nächster Schritt:** Schaltplan. Vorher noch klären: Ø der hinteren Löcher (M3 = 2 mm?), seitliche Lage der Akku-Zone, Zuordnung der Encoder-Adern.
 - **Offen:**
-  1. **USB-HID bzw. MIDI**, das eigentliche Ziel. Optionen A–D siehe „Planung Zielhardware“ unten, der Favorit des Nutzers ist D (RP2350B).
+  1. **USB-HID bzw. MIDI**, das eigentliche Ziel. Hardware entschieden (2026-11-30): Pico 2 W auf eigener Platine, siehe „Zielplatine Rev 1“ unten.
   2. ~~Strom messen~~ erledigt 2026-10-23 (Selbsttest nicht gemessen):
      - **Messung A, VS (2026-10-23):** 12-V-Netzteil, also VS ≈ 11,3 V an VIN, Multimeter zwischen VIN und P17, Sketch `keys` per Befehl gesteuert. Alles aus ≈ 0 A (nicht genannt) · Router + Bars (alle 40 Kettenpositionen) **0,36 A** (≈ 9 mA je LED) · Tasten-LEDs + LED20–24 (gemultiplext, 1/7 Tastverhältnis) **0,14 A** · alle LEDs **0,47 A** (≈ 5,3 W). Die VS-Versorgung der Zielplatine braucht also mindestens 0,5 A, besser 1 A Reserve.
      - **Messung B1, 5 V über P11 (TP3) (2026-10-23):** Multimeter zwischen Mega-5V und P11. Display leer, 100 %: **0,14 A** (Grundlast Logik + Displays) · Text „BSMS/2 READY“ 100 %: **0,21 A** · 16 × „#“ 100 %: **0,34 A** · 16 × „#“ 40 %: **0,15 A** · 16 × „#“ 100 % + alle LEDs: **0,34 A** (die LEDs belasten 5 V praktisch nicht). Die 5-V-Versorgung der Zielplatine sollte also ≥ 0,5 A liefern (Selbsttest mit allen Punkten nicht gemessen).
      - **Messung B2 (2026-10-23):** Multimeter zwischen Mega-5V und der echten P02 (lag bis dahin versehentlich auf 5V): in allen Zuständen **0 A**. P02 ist kein Versorgungseingang. Danach P02 abgezogen, das Board läuft unverändert. P02 bleibt frei, die Funktion ist offen.
   3. ~~Rastermaß des Flachbandkabel-Steckers~~ **2,54 mm** (2026-10-23: 78,4 mm über 32 Pins = 31 Abstände → 2,53 mm). Der Wannenstecker auf der Zielplatine ist also ein Standard-2×32 im 2,54-mm-Raster.
-  4. RP2350B-Modul auswählen und bestellen, fliegend testen, dann die Platine in KiCad entwerfen.
+  4. Zielplatine Rev 1 in KiCad entwerfen (Pico 2 W, kein fliegender Prototyp), siehe „Zielplatine Rev 1“. Vorher die Maße mit dem Messschieber bestätigen.
   5. Spalt für das Männchen festlegen (Vorgabe zurzeit 3 Pixel, der Nutzer vergleicht mit SWEEP AMPL.).
   6. ~~Umbau IC10 Pin 14 (SER)~~ nicht nötig: SER hängt an P60 (DLED), seit 2026-10-23 sind alle 40 Kettenpositionen frei schaltbar. Für die Zielhardware: DLED ist ein weiterer Ausgang (Option E: 1 GPIO mehr bzw. 1 Bit auf einem 74HCT595).
   7. Optional: Funktion der freien Adern P26/D53 (leer) klären, evtl. die „Version Display Board“-Kennung.
@@ -288,67 +291,107 @@ Anlass: Der Nutzer und ein Kollege sind sicher, dass im Originalbetrieb einzelne
   - **Geklärt:** Funktion jeder Kabelader (`PINOUT.md`), Stecker 2×32 im 2,54-mm-Raster, Encoder-Pinout, Ströme (VS max. 0,47 A bei ca. 11,3 V; 5 V max. 0,34 A), alle Signalpegel und Richtungen.
   - **Signalbedarf nach der Korrektur:** Ausgänge: Zeilen 7, LED-Bus 6, Kette 4 (/OE P28, SRCLK P56, RCLK P57, DLED P60; /SRCLR P55 kann fest HIGH), Display 16 (D0–D7, A0–A4, /WR, 2× /CE; /RD und /FL fest HIGH, /RST per RC). Eingänge: Tasten-Spalten 6, Direkttasten 2, Encoder 2. Zusammen **43**.
   - **Offen:**
-    1. Controller festlegen (Option E Pico 2 W oder D RP2350B) und die 5-V-Toleranz im RP2350-Datenblatt prüfen.
-    2. Mechanik: Platz im Gehäuse, Befestigungslöcher, Lage von Stecker, USB-Buchse, Netzteilbuchse und Encoder-Stecker (Steckertyp am Encoder-Kabel?) ausmessen.
+    1. ~~Controller festlegen, 5-V-Toleranz prüfen~~ erledigt 2026-11-30: Pico 2 W, GPIO0–25 bis 5,5 V tolerant (nur bei versorgtem IOVDD), GPIO26–29 nicht.
+    2. ~~Mechanik~~ gemessen 2026-11-30 (siehe „Zielplatine Rev 1 / Mechanik“). Kleinigkeiten sind noch offen.
     3. Unbekannte Adern P02, P26 und P52 (TP1, 0,7 kΩ nach GND): Vorschlag: auf Testpads oder freie GPIOs führen, nicht fest beschalten.
     4. Worst Case der Displays (Selbsttest, alle Punkte) noch nicht gemessen; laut HDSP-2112-Datenblatt einplanen.
-    5. GPIO-Zuordnung erst beim Routing festlegen. Dabei Display-Daten D0–D7 auf aufeinanderfolgende GPIOs legen (ein Port-Schreibzugriff bzw. PIO).
+    5. GPIO-Zuordnung: Entwurf in `PINOUT.md` („Zielplatine Rev 1“), D0–D7 auf GP0–7. Beim Routing darf noch getauscht werden.
   - **Hinweis zur Belegung:** /OE (P28) ist für den 245 (Tasten-LED-Spalten) und die 595-Kette gemeinsam. Beim Multiplexen also /OE nur kurz HIGH setzen, sonst werden auch die Router-LEDs dunkler (so macht es `keys` bereits).
 - **Merkpunkt für später (eigene Platine, PCB):** Am Mega werden die 5-V-Anschlüsse knapp. Belegt sind P60, P11 (TP3), der Encoder und ggf. weitere. Auf einer eigenen Platine eine ordentliche 5-V-/GND-Verteilung vorsehen, mit mehreren Abgriffen und ausreichend Strom für Displays und LEDs. Notlösung beim Encoder (2026-10-14): 5 V vom ICSP-Stecker (Pin 2), weil keine 5-V-Buchse mehr frei war. Eine Versorgung über einen I/O-Pin ist zu knapp (Encoder ca. 25–35 mA).
-- **Planung Zielhardware und Platine (Diskussion 2026-10-14, noch nichts entschieden):**
-  - **Bedarf:** ca. 45 I/O mit 5-V-Pegel.
-    - Zeilen 7, Tasten-Spalten 6, LED-Bus 6, 595-Steuerung 5 (P28/P55/P56/P57 + DLED P60), Direkttasten 2, Display 18 (D0–D7, A0–A4, /WR, /RD, 2× /CE, /FL, /RST), Encoder 2.
-    - Das Board ist 5-V-Logik. 74HC-Eingänge brauchen bei VCC = 5 V ca. 3,5 V für HIGH, 3,3-V-Controller brauchen also Pegelwandler (z. B. 74HCT245/541). Die Tasten-Spalten haben Pull-ups auf 5 V.
-  - **Wünsche des Nutzers:**
-    - USB-HID und MIDI; MIDI am liebsten über USB, der 5-polige DIN-Stecker ist optional.
-    - USB auch zum Flashen. Optional WLAN/Bluetooth.
-    - Shield auf dem Mega mit 2×32-Wannenstecker fürs Flachbandkabel (Rastermaß am Kabel noch prüfen), 4-poliger Encoder-Leiste und Versorgungsbuchse.
-  - **Optionen:**
-    - **A: Mega + andere Firmware auf seinem USB-Chip ATmega16U2.** Mit HoodLoader2 (NicoHood) kann der 16U2 USB-HID, MIDI und weiterhin Seriell, ohne neue Hardware. mocoLUFA/HIDUINO können nur MIDI. Nachteil: Der 16U2 muss einmalig per ISP neu geflasht werden, mit einem zweiten Arduino als Programmer (vor Umsetzung prüfen).
-    - **B: Mega + ESD53 (leer)-S3 auf dem Shield**, verbunden über UART (TX vom Mega per Spannungsteiler auf 3,3 V).
-      - Der ESD53 (leer)-S3 kann natives USB (HID, MIDI), BLE-HID und BLE-MIDI sowie WLAN. Über WLAN wären auch NTP für die Uhr und eine Weboberfläche möglich.
-      - Der Mega bleibt reiner 5-V-I/O-Knecht.
-      - Nachteil: zwei Controller, zwei Firmwares, zwei USB-Buchsen.
-    - **C: Ein Controller mit nativem USB:**
-      - Teensy 4.1 (55 I/O, USB-HID/MIDI fertig, aber 3,3 V → Pegelwandler)
-      - Pro Micro 5 V (ATmega32U4) + 3× MCP23017 (5-V-Portexpander)
-      - AT90USB1286 (5 V, 46 I/O, natives USB; ehemals Teensy++ 2.0, als Modul kaum noch erhältlich, als Chip TQFP64 für eine erste Platine anspruchsvoll)
-      - In allen drei Fällen: neue Platine und neue Firmware.
-    - **D: RP2350B auf eigener Platine (Favorit des Nutzers, 2026-10-14, wegen Platz im Gehäuse):**
-      - Der normale Pico bzw. Pico 2 hat nur 26 GPIO, das reicht nicht. Der **RP2350B hat 48 GPIO**. Module: Pimoroni PGA2350, WeAct RP2350B Core Board, Solder Party RP2350 Stamp XL (Verfügbarkeit prüfen).
-      - Natives USB: HID, MIDI und Seriell gleichzeitig (TinyUSB, Arduino-Core von earlephilhower), Flashen per USB (BOOTSEL). Kein WLAN/BT.
-      - **RP2350-Eingänge sind laut Datenblatt 5-V-tolerant**, Tasten-Spalten, Direkttasten und Encoder können also direkt ran (vor dem Layout im Datenblatt verifizieren).
-      - Die Ausgänge liefern 3,3 V. Das reicht für die **18 Display-Leitungen** (HDSP-2112 hat TTL-Eingänge, HIGH ab 2,0 V), aber **nicht** für 74HC05/ULN2804 (7 Zeilen), 74HC245 (6 Bus) und 74HC595 + P28 (4).
-      - Diese 17 Ausgänge laufen deshalb über **3 × 74HCT541** auf der Platine. Fertige TXS0108E-Pegelwandler-Module sind ungeeignet, weil sie sich mit den Pull-ups/Pull-downs des Boards nicht vertragen.
-      - Platine: RP2350B-Modul, 3 × 74HCT541, 2×32-Wannenstecker, Encoder-Leiste, Versorgung (9–12 V → Step-Down 5 V; VS direkt). Die Firmware lässt sich größtenteils aus `keys` übernehmen.
-    - **E: Pico 2 / Pico 2 W (RP2350A, 26 GPIO) mit 74HCT595 als Pegelwandler und Port-Erweiterung (neuer Favorit, 2026-10-14):**
-      - Direkt angeschlossen bräuchte es **46** Leitungen; davon 19 fürs Display (D0–D7, A0–A4, /WR, /RD, 2× /CE, /FL, /RST).
-      - Reduktion:
-        - /RD und /FL fest auf HIGH, /RST per RC-Glied (−3).
-        - **3 × 74HCT595** auf der Platine (3,3 V rein, 5 V raus) liefern 24 Ausgänge über 3 GPIO: 7 Zeilen, 6 LED-Bus, 4 Kettensignale (P28, P55, P56, P57), A0–A4 und 2× /CE. **Nachtrag 2026-10-23:** Dazu kommt DLED (P60), also 25 Ausgänge. /SRCLR (P55) kann fest auf HIGH, dann reichen wieder 24.
-      - Direkt am Pico bleiben: 595-Kette der Platine 3, Display D0–D7 + /WR 9 (3,3 V reichen, TTL-Eingänge), Tasten-Spalten 6, Direkttasten 2, Encoder 2 = **22 von 26 GPIO**, 4 Reserve (z. B. MIDI-DIN).
-      - **Es muss ein RP2350 sein (Pico 2), nicht der RP2040 (Pico 1).** Nur der RP2350 hat 5-V-tolerante Eingänge, und Tasten-Spalten und Encoder liefern 5 V. Vor dem Layout im Datenblatt verifizieren. Die 5-V-Toleranz gilt vermutlich nur bei versorgtem IOVDD, also keine 5 V an den Pico legen, solange er stromlos ist.
-      - **Pico 2 W** = gleiche GPIO-Zahl plus WLAN/Bluetooth: USB-HID/MIDI, BLE-MIDI/HID, NTP-Uhr, Flashen per USB, alles auf einem kleinen, günstigen Board.
-    - **MIDI über DIN** geht mit jeder Option nebenbei: UART-TX (z. B. Serial1 des Mega) + 2 Widerstände + DIN-Buchse. Für den MIDI-Eingang bräuchte es einen Optokoppler.
-  - **Weitere Anwendung: Smarthome-Controller (Idee des Nutzers, 2026-10-15)**, z. B. für Home Assistant oder allgemein als MQTT-Schnittstelle:
-    - **Eingaben:** Tasten (kurz/lang) schalten Lichter und Szenen. Das Drehrad dimmt bzw. regelt Lautstärke oder Heizung.
-    - **Anzeigen:**
-      - Tasten-LEDs zeigen den echten Zustand aus HA.
-      - Display: Uhrzeit, Temperaturen, Nachrichten, Werte beim Drehen.
-      - Bargraphs als Pegel, z. B. PV-Leistung und Verbrauch.
-      - Status- und Router-LEDs für Meldungen bzw. Alarme (blinkend).
-    - **Umsetzung:** MQTT mit **Home-Assistant-Discovery**. Das Gerät legt seine Entitäten selbst an:
-      - Tasten → `event`
-      - LEDs → `switch`/`light` (an/aus/blinkt)
-      - Display → `text`
-      - Drehrad → `number` bzw. relative Ereignisse
-      - Kette/Bars → `number` 0–40
-    - **Prototyp ohne neue Hardware:** Python-Brücke Seriell ↔ MQTT (paho-mqtt) auf PC/Raspberry Pi. `keys` liefert bereits alle Meldungen und Befehle (`D/U SWn`, `E`, `L`, `S`, `C`, `W`, `Z`). Dafür müssten die Tastenfunktionen per `T0` abschaltbar sein, damit HA allein steuert.
-    - **Endausbau:** Pico 2 W per WLAN direkt an MQTT, kein PC nötig (spricht zusätzlich für Option E). Alternative ESD53 (leer)-S3 + ESPHome (RP2350-Unterstützung von ESPHome noch prüfen).
-    - MIDI, HID und MQTT als Modi in **einer** Firmware, umschaltbar z. B. per 2nd + Taste.
-  - **Empfehlung Claude:** Erst A ausprobieren (Software, ohne neue Hardware). Das Shield so planen, dass optional ein ESD53 (leer)-S3-Modul (B) und ein MIDI-DIN-Ausgang bestückt werden können. Vorher ein PC-Programm „seriell → MIDI“ als schneller Test.
-  - **Versorgung (vor dem PCB klären):** Strom messen: Leerlauf, alle LEDs an (`A1`), Displays auf 100 %, Selbsttest. Favorit: 9–12-V-Netzteil → Step-Down 5 V (Logik und Displays, am Mega-Regler vorbei) und VS (TP2) direkt aus 9–12 V. Nur USB mit Step-Up auf 12 V ist wegen 500 mA (2,5 W) vermutlich zu knapp.
-  - **PCB:** KiCad, Fertigung z. B. JLCPCB/Aisler. Der Nutzer hat noch keine Platine entworfen, Claude führt Schritt für Schritt. Die Ader-zu-Pin-Zuordnung darf für ein gutes Routing neu gewählt werden; im Sketch ändern sich dann nur die Pin-Tabellen.
+- **Zielplatine Rev 1 (Entscheidungen 2026-11-30):** ersetzt das alte Controllerboard und hat dieselbe Größe. Die Pin-Belegung steht in `PINOUT.md` unter „Zielplatine Rev 1“.
+  - **Vorgaben des Nutzers:**
+    - Controller mit WLAN, also **Raspberry Pi Pico 2 W**.
+    - **Akku eingebaut** (3 × 18650).
+    - Extras: Summer, I²C/Qwiic, Akkuspannung messen, **MIDI-DIN-Ausgang im Loch des alten roten Tasters SW1** (wird aufgebohrt).
+    - Kein fliegender Prototyp.
+    - **Bauteile möglichst bedrahtet (THT), von Hand lötbar.** Wo es nur QFN gibt, ein fertiges Modul nehmen.
+    - Gehäuse aus Kunststoff, also kein WLAN-Problem.
+  - **Verworfen:**
+    - A (16U2 umflashen), B (Mega + ESP32-S3), C (Teensy/Pro Micro/AT90USB) und D (RP2350B ohne Funk): Der Nutzer will WLAN.
+    - Der Smarthome-Plan (MQTT direkt vom Gerät) braucht ebenfalls kein zweites Board.
+  - **Pins:**
+    - Der Pico 2 W hat 26 GPIO (GP0–22, GP26–28). GP23/24/25/29 gehören dem Funkchip CYW43439.
+    - Gebraucht werden 43 Leitungen: 33 Ausgänge, 10 Eingänge.
+    - Lösung: **4 × 74HCT595** (DIP-16, VCC 5 V) über SPI0 (GP18 SCK, GP19 TX, GP22 RCLK, GP27 /OE). Sie liefern 32 Ausgänge mit 5-V-Pegel: alle Board-Ausgänge außer D0–D7, dazu der Summer, 2 bleiben Reserve.
+    - Direkt am Pico: D0–D7 (GP0–7, 3,3 V reichen für die HDSP), 10 Eingänge, I²C, MIDI-TX, ADC. Damit sind **26/26 GPIO** belegt.
+    - **/WR läuft jetzt auch über die 595.** Ein Schreibzyklus braucht dann 3 SPI-Updates (ca. 6 µs je Zeichen), das reicht.
+    - Herleitung „24 vs. 25 Ausgänge“:
+      - 3 × 595 = 24 Bit reichten genau für 7 Zeilen, 6 Bus, 4 Kettensignale, A0–A4 und 2 × /CE.
+      - DLED (P60) machte 25 daraus.
+      - Mit dem 4. Chip ist auch /SRCLR, /RST, /FL, /RD und /WR steuerbar.
+  - **5-V-Toleranz** (RP2350-Datenblatt Kap. 14.8.2 Tab. 1673/1674 und Kap. 14.9.4 Tab. 1683, geprüft 2026-11-30):
+    - GPIO0–25 sind „Digital IO (FT)“. Sie vertragen **bis 5,5 V nur bei versorgtem IOVDD (3,3 V)**, unversorgt nur 3,63 V („3.3 V-failsafe“).
+    - **GPIO26–29 (ADC) sind nicht 5-V-tolerant.**
+    - VIH ≥ 2,0 V, VIL ≤ 0,8 V, VOH ≥ 2,62 V, interne Pull-ups 32–86 kΩ.
+    - Erratum E9 (Pull-down hängt bei ca. 2,2 V) betrifft nur Stepping A2 und ist ab A3 behoben, für uns ohnehin egal (Eingänge mit Pull-up).
+    - Folgerungen:
+      - Pico und Board an **einer** 5-V-Schiene.
+      - 1 kΩ in Serie vor jedem der 10 Eingänge mit 5 V.
+      - 5-V-Signale nur an GP0–25.
+  - **Einschaltsicherheit:**
+    - GP27 (/OE der eigenen 595) hat einen 10k-Pull-up auf 3,3 V. Dazu je 10k nach 5 V an P28, P18, P20 und P54.
+    - Bis die Firmware gültige Daten geschoben hat, sind die 595 hochohmig, das Board bleibt dunkel, kein Display ist angewählt.
+  - **Akku 3S** (9,0–12,6 V):
+    - Passt direkt als VS. Das Original lief mit 10,9 V ungeregelt, gemessen 11,3 V bei ca. 9 mA je LED.
+    - 4 Zellen passen nicht: 4S (bis 16,8 V) bräuchte einen Regler für VS, 2S2P ist zu niedrig für die Matrix-LEDs. Mehr Kapazität nur mit 3S2P (6 Zellen).
+    - Laufzeit mit 3 × 3000 mAh (ca. 32 Wh): typisch ca. 3 W → ca. 10 h; alles an (ca. 7,5 W) → ca. 4 h.
+  - **Versorgung** (THT bzw. fertige Module):
+    - **Laden:** Modul mit **IP2326** (USB-C, Hochsetzer, 2S/3S, max. 15 W Eingang; bei 3S CON_SEL auf 3S; Nachladeschwelle 12,0 V; mit 5 V eher ca. 10 W, mit 9 V per QC/PD voll).
+    - **Schutz:** Laut Quellenlage balanciert der IP2326 nur bei 2S. Deshalb zusätzlich ein **3S-BMS mit Balancer** am Pack, dazu Sicherung im Akkuzweig und geschützte, gleiche Zellen.
+      - Balancer-Adern in der Reihenfolge 0 / 4,2 / 8,4 / 12,6 V anschließen.
+      - Das Gerät darf beim Laden laufen. Die Last hängt parallel am Akku, das Abschalten am Ladeende ist dann ungenau; das ist bei CV 12,6 V unkritisch.
+    - **12-V-Buchse** (vorhandenes 12-V-Netzteil) per Schottky-ODER auf SYS, für Betrieb ohne Akku. Laden geht nur über USB-C.
+    - **Ein/Aus:** Kippschalter in der Rückwand-Abdeckplatte, Kabel zur Platine. Er schaltet SYS (max. ca. 1,5 A), der Lader bleibt aktiv.
+    - **SYS** = VS (TP2: P17/19/21/23, max. 0,47 A gemessen) und der Eingang des 5-V-Reglers **Traco TSR 2-2450** (SIP-3, 6,5–36 V, 2 A). Bedarf auf 5 V ca. 0,6 A.
+    - **Rückspeisung:**
+      - Steckt nur USB (Daten), speist der Pico über seine Diode VBUS → VSYS die 5-V-Schiene.
+      - Ohne Sperre liefe das rückwärts durch den TSR auf SYS/VS: Die Router-LEDs glimmen dann, wie beim Mega mit ca. 4,3 V über VIN.
+      - Das Datenblatt des TSR 2 sagt dazu nichts. Deshalb **Schottky (z. B. 1N5822) hinter dem TSR**. Die Schiene liegt dann bei ca. 4,65–4,7 V, die HDSP-2112 braucht mindestens 4,5 V. Beim Schaltplan nachrechnen, notfalls einen Regler mit 5,2 V oder eine Ideal-Diode.
+    - Teiler 100k/22k von SYS auf GP28 (ADC2) für die Akkuspannung.
+  - **USB:**
+    - Daten und Flashen über den Micro-USB des Pico, mit einer Einbau-Verlängerung auf USB-C in der Abdeckplatte.
+    - Laden über die USB-C-Buchse des Lademoduls.
+    - Flashen per BOOTSEL bzw. 1200-Baud-Reset aus der IDE.
+  - **Weitere Teile (THT):**
+    - Pico 2 W auf 2 × 20 Buchsenleisten. Antennenende an den Platinenrand, darunter kein Kupfer (Pico-2-W-Datenblatt Kap. 2.1).
+    - 595 in Sockeln.
+    - 2×32-Wannenstecker mit Auswurfhebeln (wie J3).
+    - Encoder-Stecker (Typ noch messen).
+    - Aktiver 5-V-Summer über BC337.
+    - MIDI-DIN 5-polig 180°, rechtwinklig (z. B. CUI SDS-50J). 3,3-V-Beschaltung: Pin 4 über 33 Ω an 3,3 V, Pin 5 über 10 Ω an GP26, Pin 2 an GND.
+    - Qwiic als 4-polige Stiftleiste (GND/3V3/SDA/SCL), optional ein JST-SH-Footprint parallel.
+    - Testpads für P02, P26 und P52.
+    - 2 Lagen.
+  - **Mechanik** (Nutzer: Angaben und Messblatt M1–M20 vom 2026-11-30; Fotos `Fotos/altes Controllerboard/`, verkleinert in `Fotos_web/altes_Controllerboard/`). Bezug: Bestückungsseite, Hinterkante mit D-Sub oben, Maße in mm.
+    - **Platine:** altes Board Z4P2845C 168 × 109, Rev 1 genauso groß.
+    - **Befestigung unten:** 2 × Ø 3,2, je 9,0 vom linken/rechten Rand, 86,5 von der Hinterkante (Abstand 91). Höhe Platinenunterseite → Boden 10 (M12).
+    - **Hinten, Löcher der D-Sub-Verschraubung:** 9,5 von der Hinterkante (M1), Abstand 47,0 (M2), mittig. Durchmesser gemessen **2 mm** (M3). Das ist auffällig klein, noch bestätigen. Vorerst M2-Löcher (2,2 mm).
+      - Die Platine hing hinten über die D-Sub an der Rückwand. Rev 1 braucht dafür einen Halter: Abdeckplatte mit Winkel, an diese Löcher geschraubt.
+    - **Rückwand:**
+      - Spalt Rückwand innen → Hinterkante Platine: 2 (M10).
+      - D-Sub-Ausschnitt 54,5 × 14,6 (M13/M14), Unterkante 8 über der Platinenoberseite (M15). Der Ausschnitt reicht also von 8 bis 22,6 über der Platine.
+      - Platinenbuchsen liegen dafür zu tief. USB-C, 12 V und Schalter sitzen deshalb in der Abdeckplatte (Einbaubuchsen) oder auf einer kleinen Rückwandplatine. Bei 54,5 Breite wird es mit 2 × USB-C, DC-Buchse und Schalter eng, beim Schaltplan entscheiden (evtl. ohne 12-V-Buchse).
+    - **SW1 → MIDI-DIN:** Mitte 93 vom linken Rand (M4), Achse 5 über der Platine (M8), Loch in der Rückwand Ø 5 (M9). Eine gewinkelte DIN-Platinenbuchse hat ihre Achse höher als 5. Das neue Loch (Ø ca. 16) sitzt dann etwas höher als das alte. Achshöhe aus dem Datenblatt der gewählten Buchse nehmen.
+    - **J3 ist gewinkelt:** Die Öffnung zeigt nach vorn, der Stecker sitzt bündig an der Vorderkante und mittig. **Pin 1 rechts** (Nutzer, Dreieck am Gehäuse). In Rev 1 also einen gewinkelten 2×32-Wannenstecker mit Auswurfhebeln, mittig an der Vorderkante, Pin 1 rechts. Pin 1 = Ader P01.
+    - **Akku:**
+      - Freier Raum hinten: 80 tief ab Rückwand (M16), 90 breit (M17), 26 hoch über der Platine (M11). Die seitliche Lage ist noch offen, im Skript mittig angenommen.
+      - Ein 3S-Halter (ca. 78 × 62 × 21) passt quer liegend: Zellachse parallel zur Rückwand, 78 breit, 62 tief.
+      - 3S2P passt nicht (doppelte Höhe 42 > 26), 4 Zellen nebeneinander würden passen (82 < 90), sind aber elektrisch nicht gewollt. Es bleibt bei **3S1P**.
+      - Vorschlag: drei Einzelhalter 18650 zum Einlöten (THT) direkt auf die Platine.
+      - Die Tiefe ist knapp: Abdeckplatte bzw. Buchsen hinten + 62 Halter ≤ 78 ab Platinenkante.
+      - Unter dem Akku nur flache Bauteile (Höhe ≤ ca. 4).
+    - **Encoder-Kabel:** angelötet an TP10–TP13 des alten Boards, 4 Adern grau, grau, grau, rot (rot an TP13; vermutlich Ader 1). Kabellänge 200 (M18), Luftlinie eingebaut 135 (M19).
+      - Rev 1: 4-poliger Anschluss (Lötpads oder Stiftleiste) irgendwo in Reichweite.
+      - Zuordnung Ader → Encoder-Pin (1 GND, 3 A, 4 +5 V, 5 B) noch stromlos durchpiepsen.
+  - **KiCad-Projekt:** `hardware/bsms-controller/`. Kontur, Befestigungslöcher und Lagemarken (J3, Ausschnitt, MIDI, Akku-Zone) erzeugt `hardware/make_outline.py` (mit KiCads Python), mit den Messwerten vom 2026-11-30. **3D für FreeCAD:** `kicad-cli.exe pcb export step --subst-models --force -o bsms-controller.step bsms-controller.kicad_pcb` im Projektordner. Die Datei `hardware/bsms-controller/bsms-controller.step` öffnet FreeCAD 1.1 direkt (unter Windows installiert, `C:\Program Files\FreeCAD 1.1`, Kommandozeile `bin/freecadcmd.exe`). Nach jeder Änderung an der Platine neu exportieren. Sobald Bauteile platziert sind, enthält die STEP auch deren 3D-Modelle (Grundlage für Abdeckplatte und Akkuhalter).
+  - **Reihenfolge:**
+    1. Schaltplan Block für Block mit dem Nutzer: Stecker + 595, Pico, Versorgung, Extras.
+    2. Stückliste (Reichelt/Mouser), Layout, Fertigung (nur Platine, z. B. JLCPCB/Aisler), Bestückung von Hand.
+    3. Firmware: `keys` auf den Pico portieren (Arduino-pico von earlephilhower, TinyUSB HID + MIDI + Seriell, WLAN/MQTT).
+  - **Smarthome-Controller** (Idee des Nutzers, 2026-10-15): MQTT mit Home-Assistant-Discovery direkt vom Pico 2 W.
+    - Tasten → `event`, LEDs → `switch`/`light`, Display → `text`, Drehrad → `number`/relative Ereignisse, Bars → `number`.
+    - Prototyp vorab möglich als Python-Brücke Seriell ↔ MQTT mit `keys` (Tastenfunktionen per `T0` aus).
+    - MIDI, HID und MQTT als Modi in einer Firmware, umschaltbar z. B. per 2nd + Taste.
 - **Frühere Planung (2026-10-12):**
   1. **Displays HDSP-2112** (empfohlen als Nächstes): Sie hängen an TP3 (5 V) und brauchen VS nicht. Sie bleiben dunkel, weil nichts hineingeschrieben wird.
      - P17 von VIN abziehen, `pin_tracer` hochladen, dann `pin_tracer.py COM8 +L26 dis1`. Gemessen werden alle 28 Lötpunkte von der Platinen-Rückseite (oben01–14, unten01–14, je von links); die Pin-Nummern leitet Claude aus den Treffern ab. Beim zweiten Display nur die abweichenden Pins (/CE, ggf. /RST).
