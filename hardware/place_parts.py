@@ -35,41 +35,37 @@ def R(x, y):
 
 # Referenz -> (x, y, Drehung in Grad, CCW). Bezug ist Pad 1 bzw. der Ursprung des Footprints.
 PLACE = {
-    # Befestigung (wie make_outline.py): unten M3 mit GND-Ring, hinten M2 für den Halter zur Rückwand
+    # Befestigung (wie make_outline.py)
     "H1": (9.0, 86.5, 0), "H2": (100.0, 86.5, 0), "H3": (31.0, 9.5, 0), "H4": (78.0, 9.5, 0),
     # vorne: Wannenstecker, Öffnung nach vorn, Pin 1 rechts, mittig
     "J1": (93.87, 152.4, 270),
-    # hinten Mitte: USB-C-Breakout (Adafruit 4090), Buchse bündig mit der Hinterkante, liegt im Ausschnitt
-    "J9": (54.5, 11.43, 0),
-    "F1": (38.0, 30.0, 0), "C11": (50.0, 32.0, 0),
-    "R21": (8.0, 30.0, 0), "R22": (8.0, 34.0, 0), "C7": (8.0, 39.0, 0),
-    # Hochsetzer 12 V rechts hinten
-    "U6": (72.0, 32.0, 0), "C9": (66.0, 40.0, 0), "C8": (88.0, 40.0, 0),
-    # hinterer Streifen: Qwiic links, MIDI rechts
-    "J2": (12.0, 6.0, 90), "J3": (86.0, 6.5, 0),
-    "R16": (90.0, 15.0, 0), "R17": (90.0, 19.0, 0),
-    # Pico waagerecht, Antenne am linken Rand, Micro-USB rechts (bleibt frei)
-    "A1": (51.2, 52.33, 270),
-    # Drähte zu den Pico-Testpunkten (nahe dem USB-Ende), Tasten
-    "J10": (58.0, 50.0, 0), "SW1": (64.0, 58.0, 0), "SW2": (78.0, 58.0, 0),
-    # Encoder-Kabel links
-    "J4": (5.0, 95.0, 270),
+    # hinten: USB-C-Breakout (Mitte, bündig) und MIDI-Buchse (an der Stelle des alten SW1, Front bündig mit der Kante)
+    "J9": (54.5, 11.43, 0), "J3": (93.0, 12.5, 180),
+    "R16": (84.0, 20.0, 0), "R17": (84.0, 24.0, 0),
+    "J2": (14.0, 10.0, 90),
+    # Versorgung hinten
+    "F1": (38.0, 22.0, 0), "C11": (50.0, 30.0, 0),
+    "U6": (68.0, 30.0, 0), "C9": (62.0, 36.0, 0), "C8": (88.0, 32.0, 0),
+    "R21": (14.0, 22.0, 0), "R22": (14.0, 26.0, 0), "C7": (14.0, 31.0, 0),
+    # Pico mittig (waagerecht, Antenne links bei x = 27,5, Micro-USB rechts)
+    "A1": (78.25, 48.0, 270),
+    "J10": (86.0, 47.0, 0), "SW1": (90.0, 53.0, 0), "SW2": (90.0, 63.0, 0),
+    # Encoder links
+    "J4": (10.0, 46.0, 270), "R18": (12.0, 60.0, 0), "R19": (12.0, 64.0, 0),
     # Summer rechts
-    "BZ1": (95.5, 112.0, 0), "Q1": (83.5, 118.0, 0), "R20": (95.0, 121.0, 0), "D1": (107.0, 96.0, 270),
-    # Schieberegister vor dem Stecker
-    "U1": (56.0, 128.5, 0), "U2": (67.0, 128.5, 0), "U3": (78.0, 128.5, 0), "U4": (89.0, 128.5, 0),
-    "C3": (56.0, 124.0, 0), "C4": (67.0, 124.0, 0), "C5": (78.0, 124.0, 0), "C6": (89.0, 124.0, 0),
-    "TP5": (106.0, 132.0, 0),
-    "C1": (101.0, 135.0, 90), "C2": (101.5, 141.0, 0),
-    # Testpads unbekannte Adern
-    "TP1": (48.0, 136.0, 0), "TP2": (48.0, 141.0, 0), "TP3": (48.0, 146.0, 0),
+    "BZ1": (84.0, 80.0, 0), "Q1": (74.5, 86.0, 0), "R20": (60.0, 90.0, 0), "D1": (99.0, 72.0, 270),
+    # Schieberegister mit Abstand zum Stecker
+    "U1": (46.0, 108.5, 0), "U2": (59.0, 108.5, 0), "U3": (72.0, 108.5, 0), "U4": (85.0, 108.5, 0),
+    "C3": (46.0, 103.0, 0), "C4": (59.0, 103.0, 0), "C5": (72.0, 103.0, 0), "C6": (85.0, 103.0, 0),
+    "TP5": (99.0, 118.0, 0),
+    "C1": (14.0, 128.0, 0), "C2": (26.0, 128.0, 0),
+    "TP1": (20.0, 112.0, 0), "TP2": (26.0, 112.0, 0), "TP3": (32.0, 112.0, 0),
 }
-# Widerstände/C7 links unter dem Pico im Raster (3 Spalten)
-_grid = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R18", "R19", "R13", "R14", "R15",
-         "R9", "R10", "R11", "R12"]
+# Widerstände (Eingänge und Pull-ups) links unter dem Pico, 3 Spalten x 5 Reihen
+_grid = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15"]
 for i, ref in enumerate(_grid):
-    col, row = divmod(i, 7)
-    PLACE[ref] = (3.0 + col * 14.5, 124.0 + row * 4.0, 0)
+    col, row = divmod(i, 5)
+    PLACE[ref] = (16.0 + col * 14.5, 80.0 + row * 4.0, 0)
 
 
 def mm(x, y):

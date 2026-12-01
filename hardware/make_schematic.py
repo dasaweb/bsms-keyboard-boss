@@ -325,11 +325,12 @@ def sheet_pico(sh):
 
     # MIDI
     sh.text("MIDI-OUT (3,3-V-Beschaltung nach MIDI-Spezifikation)\n"
-            "J3 per Kabel zur Einbau-DIN-Buchse im SW1-Loch:\n1 → DIN Pin 4, 2 → DIN Pin 2 (Schirm), 3 → DIN Pin 5", 250, 60)
+            "J3 = DIN-5-Buchse 180° direkt auf der Platine (CUI SDS-50J), Öffnung durch die Rückwand\n"
+            "Pin 4 über 33 Ω an 3,3 V, Pin 5 über 10 Ω an TX, Pin 2 (Schirm) an GND", 250, 60)
     R(sh, "R16", "33", 265, 82.55, "+3V3", "MIDI_SRC")
     R(sh, "R17", "10", 265, 90.17, "MIDI_TX", "MIDI_SINK")
-    sh.part("J3", "Connector_Generic:Conn_01x03", "MIDI-DIN", fp_xh(3), 305, 86.36, 0,
-            {"1": "MIDI_SRC", "2": "GND", "3": "MIDI_SINK"})
+    sh.part("J3", "Connector:DIN-5_180degree", "MIDI OUT", "bsms:CUI_SDS-50J", 310, 90, 0,
+            {"4": "MIDI_SRC", "5": "MIDI_SINK", "2": "GND", "1": "NC", "3": "NC"})
 
     # Encoder
     sh.text("Encoder S1-256-BM6 (Kabel: grau, grau, grau, rot)\n"

@@ -33,6 +33,7 @@ pol = {("D1", "1"): "+5V", ("D1", "2"): "BUZ_C", ("F1", "1"): "VBUS_IN", ("F1", 
        ("Q1", "3"): "GND", ("Q1", "2"): "BUZ_B", ("U6", "6"): "VS", ("U6", "1"): "VS_EN", ("U6", "2"): "+5V", ("U6", "4"): "GND",
        ("J9", "1"): "GND", ("J9", "2"): "VBUS_IN", ("J9", "6"): "USB_DP", ("J9", "5"): "USB_DM",
        ("J10", "1"): "USB_DM", ("J10", "2"): "USB_DP", ("J10", "3"): "BOOTSEL",
+       ("J3", "4"): "MIDI_SRC", ("J3", "5"): "MIDI_SINK", ("J3", "2"): "GND",
        ("A1", "40"): "+5V", ("A1", "39"): "+5V", ("A1", "30"): "RUN"}
 for key, soll in pol.items():
     if pinnet.get(key) != soll:

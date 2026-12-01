@@ -3,6 +3,7 @@
   export <board.kicad_pcb> <out.dsn>   Sperrfläche unter der Pico-Antenne anlegen, Specctra-DSN schreiben
   export-keep <...>                    wie export, vorhandene Bahnen bleiben (Nachrouten)
   import <board.kicad_pcb> <in.ses>    Freerouting-Ergebnis einlesen, GND-Flächen oben und unten, füllen, speichern
+  silk <board.kicad_pcb> -             nur Bestückungsdruck aufräumen
 
 Ablauf (aus WSL):
   K=/mnt/c/Users/wbd/AppData/Local/Programs/KiCad/9.0/bin
@@ -24,9 +25,9 @@ except Exception:
 
 ORIGIN = (40.0, 20.0)
 BREITE, LAENGE = 109.0, 168.0
-# Pico 2 W: Antenne am linken Platinenrand (Pico waagerecht, Pinreihen bei y 52,33 und 70,11 mm).
+# Pico 2 W: mittig, waagerecht, Antenne links (Ende bei x = 27,5 mm), Pinreihen bei y 48,0 und 65,78 mm.
 # Datenblatt Kap. 2.2.1: Freifläche 14 x 9 mm, mittig zwischen den Pinreihen am Antennenende.
-ANTENNE = (0.0, 54.2, 9.5, 68.2)
+ANTENNE = (27.5, 49.9, 36.6, 63.9)
 RAND = 0.7                          # Sperrstreifen am Platinenrand (Router kennt den Randabstand sonst nicht)
 
 
@@ -107,6 +108,25 @@ def gnd_zones(board):
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 
 
+def tidy_silk(board):
+    """Bezeichner der Widerstände mittig auf den Körper (eng gestapelte Reihen überlappen sonst)."""
+    n = 0
+    for fp in board.GetFootprints():
+        if str(fp.GetFPID().GetLibNickname()) != "Resistor_THT":
+            continue
+        ref = fp.Reference()
+        p = fp.GetPosition()
+        off = pcbnew.FromMM(5.08)
+        if int(fp.GetOrientationDegrees()) % 180 == 0:
+            ref.SetPosition(pcbnew.VECTOR2I(p.x + off, p.y))
+        else:
+            ref.SetPosition(pcbnew.VECTOR2I(p.x, p.y - off if int(fp.GetOrientationDegrees()) == 90 else p.y + off))
+        ref.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.9), pcbnew.FromMM(0.9)))
+        ref.SetTextThickness(pcbnew.FromMM(0.14))
+        n += 1
+    return n
+
+
 def main():
     mode, board_file, other = sys.argv[1], sys.argv[2], sys.argv[3]
     board = pcbnew.LoadBoard(board_file)
@@ -124,8 +144,12 @@ def main():
         ok = pcbnew.ImportSpecctraSES(board, other)
         print("SES eingelesen:", ok, "Bahnen/Vias:", len(board.GetTracks()))
         gnd_zones(board)
+        print("Bezeichner umgesetzt:", tidy_silk(board))
         board.Save(board_file)
         print("gespeichert mit GND-Flächen")
+    elif mode == "silk":
+        print("Bezeichner umgesetzt:", tidy_silk(board))
+        board.Save(board_file)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Stückliste Controllerplatine Rev 1
 
-Stand 2026-11-30. Die Liste der Bauteile auf der Platine stammt aus dem Schaltplan (`kicad-cli sch export bom`). Teil B enthält Zubehör, das nicht im Schaltplan steht. Alle Bauteile sind bedrahtet (THT).
+Stand 2026-12-01. Die Liste der Bauteile auf der Platine stammt aus dem Schaltplan (`kicad-cli sch export bom`). Teil B enthält Zubehör, das nicht im Schaltplan steht. Alle Bauteile sind bedrahtet (THT).
 
 „z. B.“ heißt: Das ist ein Beispiel für einen passenden Typ, kein geprüfter Bestelllink. Vor der Bestellung Maße und Raster mit dem Footprint vergleichen.
 
@@ -13,7 +13,7 @@ Stand 2026-11-30. Die Liste der Bauteile auf der Platine stammt aus dem Schaltpl
 | U6 | 1 | Hochsetzer 5 V → 12 V | Pololu U3V40F12 (Pololu #4016) | 6 Pins, 2,54 mm | Stiftleiste liegt bei. Pins von oben: EN, VIN, VIN, GND, GND, VOUT. |
 | J9 | 1 | USB-C-Breakout | Adafruit 4090 (Downstream, 5,1k an CC) | 8 Pins, 2,54 mm | Auf Buchsenleiste + 2 Abstandshalter (Teil B), Buchse liegt im Rückwand-Ausschnitt. |
 | J1 | 1 | Wannenstecker 2 × 32 | 64-polig, 2,54 mm, **gewinkelt**, mit Auswurfhebeln | IDC_2x32 Latch horizontal | Tipp: den alten J3 (3M 3764) vom Controllerboard auslöten und weiterverwenden. Pin 1 rechts. |
-| J3 | 1 | Stiftwanne JST XH, 3-polig | B3B-XH-A | 2,5 mm | Kabel zur MIDI-Buchse |
+| J3 | 1 | DIN-Buchse 5-polig 180°, gewinkelt, Platinenmontage | CUI (Same Sky) SDS-50J | eigener Footprint `bsms:CUI_SDS-50J` | MIDI OUT direkt auf der Platine, Öffnung durch die Rückwand (Loch an der Stelle des alten SW1 aufbohren). Maße am gekauften Teil prüfen. |
 | J4 | 1 | Stiftwanne JST XH, 4-polig | B4B-XH-A | 2,5 mm | Encoder-Kabel: 1 GND (rot), 2 A, 3 +5 V, 4 B |
 | J2 | 1 | Stiftleiste 1 × 4 | 2,54 mm, gerade | | Qwiic/I²C: GND, 3V3, SDA, SCL (optional) |
 | J10 | – | Lötpunkte für 3 Drähte | | 1 × 4, 2,54 mm | Nicht bestücken, Drähte zu Pico TP2 (D−), TP3 (D+), TP6 (BOOTSEL); 4 = GND (TP1) |
@@ -45,9 +45,8 @@ Stand 2026-11-30. Die Liste der Bauteile auf der Platine stammt aus dem Schaltpl
 | 1 | Buchsenleiste 1 × 8, 2,54 mm, 8,5 mm hoch | unter dem USB-C-Breakout |
 | 2 | Abstandshalter M2, 11 mm, Innengewinde beidseitig | USB-C-Breakout halten (Steckkräfte) |
 | 4 | Schraube M2 × 4 | Abstandshalter |
-| 1 | DIN-Einbaubuchse 5-polig 180°, mit Flansch (z. B. Hirschmann MAB 5 S, 930 071-200) | MIDI-Ausgang im aufgebohrten SW1-Loch |
-| 1 + 1 | JST-XH-Gehäuse XHP-3 und XHP-4, Crimpkontakte SXH-001T-P0.6 | Kabel MIDI und Encoder |
-| – | dünne Litze (z. B. 0,14 mm²) | MIDI-Kabel, Drähte zu den Pico-Testpunkten |
+| 1 | JST-XH-Gehäuse XHP-4, Crimpkontakte SXH-001T-P0.6 | Encoder-Kabel |
+| – | dünne Litze (z. B. 0,14 mm²) | Drähte zu den Pico-Testpunkten |
 | 2 | Schraube M3 (+ ggf. Mutter) | Befestigung unten (wie beim alten Board) |
 | 1 | Abdeckplatte für den Rückwand-Ausschnitt (3D-Druck) | wird in FreeCAD gezeichnet |
 | 2 | Schraube M3 + Mutter | Abdeckplatte an der Rückwand |

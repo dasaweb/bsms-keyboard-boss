@@ -49,4 +49,12 @@ hdr = box(-1.27, -1.27, 0, 15.24, 2.54, 2.5)
 ppins = pins([i * 2.54 for i in range(6)], 0, -3.0, 2.5 + 1.6 + 0.8)
 pololu = Part.makeCompound([pol, hdr] + ppins)
 pololu.exportStep(os.path.join(OUT, "Pololu_U3V40Fx_Stack.step"))
+# ---------------------------------------------------------------------------
+# CUI SDS-50J, vereinfacht: Körper 20 x 15,8, Höhe ca. 20, Buchsenmitte ca. 10 mm über der Platine.
+# Footprint-Ursprung = Pin 2; Öffnung nach +y im Footprint = -y im 3D.
+body = box(-10.0, -12.5, 0, 20.0, 15.8, 20.0)
+body = body.cut(Part.makeCylinder(7.0, 6.0, Vector(0, -12.6, 10.0), Vector(0, 1, 0)))
+din_pins = pins([7.5, 0, -7.5], 0, -3.0, 1.0) + pins([5.0, -5.0], 2.5, -3.0, 1.0)
+din = Part.makeCompound([body] + din_pins)
+din.exportStep(os.path.join(OUT, "CUI_SDS-50J_approx.step"))
 print("3D-Modelle geschrieben:", os.listdir(OUT))

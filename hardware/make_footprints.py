@@ -75,6 +75,23 @@ for i in range(6):
 write("Pololu_U3V40Fx", "Pololu U3V40Fx Hochsetzer (reg28a) auf 1x6-Stiftleiste. Pads: 1 EN, 2/3 VIN, 4/5 GND, 6 VOUT.",
       b, "Pololu_U3V40Fx_Stack.step")
 
+# CUI SDS-50J (DIN-5 180°, gewinkelt, Platinenmontage). Geometrie aus mehreren offenen KiCad-Bibliotheken
+# übereinstimmend (u. a. bread-modular/big-modular, gezeichnet nach CUI SDS-J-Datenblatt 2022-08-05).
+# Ursprung = Pin 2 (Mitte). Öffnung zeigt nach +y; Schirmlaschen (an Pin 2 = GND) bei y = +10.
+b = text("Reference", "REF**", 0, -5.0, "F.SilkS") + text("Value", "CUI SDS-50J", 0, 6.5, "F.Fab")
+b += rect(-10.0, -3.3, 10.0, 12.5, "F.Fab", 0.1)
+b += '\t(fp_line (start -10 10.7) (end 10 10.7) (stroke (width 0.1) (type solid)) (layer "F.Fab"))\n'
+b += rect(-10.5, -3.8, 10.5, 13.0, "F.CrtYd", 0.05)
+b += rect(-10.12, -3.42, 10.12, 12.62, "F.SilkS", 0.12)
+b += fptext("MIDI (Öffnung)", 0, 11.6)
+b += pad("1", 7.5, 0, "rect", 2.2, 1.3) + pad("2", 0, 0, "circle", 2.2, 1.3) + pad("3", -7.5, 0, "circle", 2.2, 1.3)
+b += pad("4", 5.0, -2.5, "circle", 2.2, 1.3) + pad("5", -5.0, -2.5, "circle", 2.2, 1.3)
+b += pad("2", -2.5, 10.0, "circle", 2.2, 1.3) + pad("2", 2.5, 10.0, "circle", 2.2, 1.3)
+for hx in (-7.5, 7.5):
+    b += npth(hx, 5.0, 2.4)
+write("CUI_SDS-50J", "DIN-5 180 Grad Buchse gewinkelt (MIDI), CUI SDS-50J. Ursprung Pin 2, Öffnung nach +y.",
+      b, "CUI_SDS-50J_approx.step")
+
 with open(os.path.join(PRJ, "fp-lib-table"), "w", encoding="utf-8") as f:
     f.write('(fp_lib_table\n\t(version 7)\n\t(lib (name "bsms") (type "KiCad") (uri "${KIPRJMOD}/bsms.pretty") (options "") (descr "Eigene Footprints BSMS"))\n)\n')
 print("Footprints:", sorted(os.listdir(LIB)))

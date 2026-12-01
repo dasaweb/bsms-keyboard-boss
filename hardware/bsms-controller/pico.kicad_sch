@@ -1524,24 +1524,23 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x03"
+		(symbol "Connector:DIN-5_180degree"
 			(pin_names
 				(offset 1.016)
-				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "J"
-				(at 0 5.08 0)
+				(at 3.175 5.715 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Value" "Conn_01x03"
-				(at 0 -5.08 0)
+			(property "Value" "DIN-5_180degree"
+				(at 0 -6.35 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1557,7 +1556,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" "http://www.mouser.com/ds/2/18/40_c091_abd_e-75918.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1566,7 +1565,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "5-pin DIN connector (5-pin DIN-5 stereo)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1575,7 +1574,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "connector"
+			(property "ki_keywords" "circular DIN connector stereo audio"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1584,7 +1583,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(property "ki_fp_filters" "DIN*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1593,55 +1592,204 @@
 					(hide yes)
 				)
 			)
-			(symbol "Conn_01x03_1_1"
-				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -3.81)
+			(symbol "DIN-5_180degree_0_1"
+				(polyline
+					(pts
+						(xy -5.08 2.54)
+						(xy -4.318 2.54)
+						(xy -2.794 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 0)
+						(xy -3.556 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -3.048 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -2.286 2.286)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.762 -4.953)
+						(xy -0.762 -4.191)
+						(xy 0.762 -4.191)
+						(xy 0.762 -4.953)
+					)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
-						(type background)
+						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
+				(arc
+					(start 5.08 0)
+					(mid 3.8673 -3.3444)
+					(end 0.762 -5.08)
 					(stroke
-						(width 0.1524)
+						(width 0.254)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
+				(polyline
+					(pts
+						(xy 0 5.08)
+						(xy 0 3.81)
+					)
 					(stroke
-						(width 0.1524)
+						(width 0)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
+				(circle
+					(center 0 3.302)
+					(radius 0.508)
 					(stroke
-						(width 0.1524)
+						(width 0)
 						(type default)
 					)
 					(fill
 						(type none)
+					)
+				)
+				(arc
+					(start -5.08 0)
+					(mid 0 5.0579)
+					(end 5.08 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.762 -5.08)
+					(mid -3.8597 -3.3379)
+					(end -5.08 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.286 2.286)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 3.048 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 2.54)
+						(xy 4.318 2.54)
+						(xy 2.794 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 0)
+						(xy 3.556 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "DIN-5_180degree_1_1"
+				(pin passive line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 				)
 				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_1"
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1657,9 +1805,9 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_2"
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1675,9 +1823,27 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_3"
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4039,7 +4205,7 @@
 			)
 		)
 	)
-	(text "MIDI-OUT (3,3-V-Beschaltung nach MIDI-Spezifikation)\nJ3 per Kabel zur Einbau-DIN-Buchse im SW1-Loch:\n1 → DIN Pin 4, 2 → DIN Pin 2 (Schirm), 3 → DIN Pin 5"
+	(text "MIDI-OUT (3,3-V-Beschaltung nach MIDI-Spezifikation)\nJ3 = DIN-5-Buchse 180° direkt auf der Platine (CUI SDS-50J), Öffnung durch die Rückwand\nPin 4 über 33 Ω an 3,3 V, Pin 5 über 10 Ω an TX, Pin 2 (Schirm) an GND"
 		(exclude_from_sim no)
 		(at 250.19 59.69 0)
 		(effects
@@ -4269,8 +4435,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 304.8 86.36 0)
+		(lib_id "Connector:DIN-5_180degree")
+		(at 309.88 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4278,23 +4444,23 @@
 		(dnp no)
 		(uuid "a1403a6a-0c9c-5331-9552-30219793a7fb")
 		(property "Reference" "J3"
-			(at 304.8 81.28 0)
+			(at 313.055 84.455 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "MIDI-DIN"
-			(at 304.8 91.44 0)
+		(property "Value" "MIDI OUT"
+			(at 309.88 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
-			(at 304.8 86.36 0)
+		(property "Footprint" "bsms:CUI_SDS-50J"
+			(at 309.88 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4302,8 +4468,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
-			(at 304.8 86.36 0)
+		(property "Datasheet" "http://www.mouser.com/ds/2/18/40_c091_abd_e-75918.pdf"
+			(at 309.88 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4311,20 +4477,26 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 304.8 86.36 0)
+		(property "Description" "5-pin DIN connector (5-pin DIN-5 stereo)"
+			(at 309.88 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
+		)
+		(pin "4"
+			(uuid "8caf4bd2-986c-5c52-9c0e-4b6aa75b8960")
 		)
 		(pin "1"
 			(uuid "5123dd91-459b-5a76-8687-161b7ed70a44")
 		)
 		(pin "2"
 			(uuid "a3c28e5b-4699-5174-b641-10fe05f4a4f1")
+		)
+		(pin "5"
+			(uuid "1ed2f1d6-4263-5ecc-ba17-634f37935129")
 		)
 		(pin "3"
 			(uuid "1aa29698-ee1f-5c6d-998a-3f7edfc769d8")
@@ -4340,7 +4512,7 @@
 	)
 	(global_label "MIDI_SRC"
 		(shape passive)
-		(at 299.72 83.82 180)
+		(at 302.26 87.63 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4348,9 +4520,9 @@
 			)
 			(justify right)
 		)
-		(uuid "1e942dcb-31a2-51be-aae6-1698804d7d16")
+		(uuid "30241658-586f-5263-82a0-c4d43e0990ce")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 299.72 83.82 0)
+			(at 302.26 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4359,19 +4531,23 @@
 			)
 		)
 	)
+	(no_connect
+		(at 302.26 90.17)
+		(uuid "92fb799b-9fd6-562a-96f1-7783d8237d61")
+	)
 	(global_label "GND"
 		(shape passive)
-		(at 299.72 86.36 180)
+		(at 309.88 82.55 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "1ac835c3-48e7-5ca9-ac1b-c481edbcec7a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 299.72 86.36 0)
+			(at 309.88 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4382,17 +4558,17 @@
 	)
 	(global_label "MIDI_SINK"
 		(shape passive)
-		(at 299.72 88.9 180)
+		(at 317.5 87.63 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
-		(uuid "de04ec62-cf4f-5394-83d4-3e376db10767")
+		(uuid "2db1c2c7-a75b-5932-8248-551cb3f897c7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 299.72 88.9 0)
+			(at 317.5 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4400,6 +4576,10 @@
 				(hide yes)
 			)
 		)
+	)
+	(no_connect
+		(at 317.5 90.17)
+		(uuid "e2875bfc-33a2-5d4f-9d32-8613a91649b0")
 	)
 	(text "Encoder S1-256-BM6 (Kabel: grau, grau, grau, rot)\nBelegung von J4 nach dem Durchpiepsen der Adern festlegen."
 		(exclude_from_sim no)
