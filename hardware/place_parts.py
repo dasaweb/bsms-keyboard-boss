@@ -41,11 +41,11 @@ PLACE = {
     "J1": (93.87, 152.4, 270),
     # hinten: USB-C-Breakout (Mitte, bündig) und MIDI-Buchse (an der Stelle des alten SW1, Front bündig mit der Kante)
     "J9": (54.5, 11.43, 0), "J3": (93.0, 12.5, 180),
-    "R16": (84.0, 20.0, 0), "R17": (84.0, 24.0, 0),
+    "R16": (86.0, 22.0, 0), "R17": (86.0, 26.0, 0),
     "J2": (14.0, 10.0, 90),
-    # Versorgung hinten
-    "F1": (38.0, 22.0, 0), "C11": (50.0, 30.0, 0),
-    "U6": (68.0, 30.0, 0), "C9": (62.0, 36.0, 0), "C8": (88.0, 32.0, 0),
+    # Versorgung hinten (Hochsetzer U6 mit mindestens 4 mm Luft rundum)
+    "F1": (40.0, 22.0, 0), "C11": (50.0, 24.0, 0),
+    "U6": (62.0, 34.0, 0), "C9": (54.0, 40.0, 0), "C8": (84.0, 36.0, 0),
     "R21": (14.0, 22.0, 0), "R22": (14.0, 26.0, 0), "C7": (14.0, 31.0, 0),
     # Pico mittig (waagerecht, Antenne links bei x = 27,5, Micro-USB rechts)
     "A1": (78.25, 48.0, 270),

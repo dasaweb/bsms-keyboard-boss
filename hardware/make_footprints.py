@@ -75,8 +75,9 @@ for i in range(6):
 write("Pololu_U3V40Fx", "Pololu U3V40Fx Hochsetzer (reg28a) auf 1x6-Stiftleiste. Pads: 1 EN, 2/3 VIN, 4/5 GND, 6 VOUT.",
       b, "Pololu_U3V40Fx_Stack.step")
 
-# CUI SDS-50J (DIN-5 180°, gewinkelt, Platinenmontage). Geometrie aus mehreren offenen KiCad-Bibliotheken
-# übereinstimmend (u. a. bread-modular/big-modular, gezeichnet nach CUI SDS-J-Datenblatt 2022-08-05).
+# CUI SDS-50J (DIN-5 180°, gewinkelt, Platinenmontage). Geprüft gegen das Datenblatt (hardware/teile/cui_sds-50j,
+# „Recommended PCB Layout“ S. 3): Pins 1-3 im 7,5-mm-Raster, 4/5 bei ±5 und 2,5 dahinter, Masselaschen E bei ±2,5
+# und 10 vor der Pinreihe, Haltestifte Ø 2,4 bei ±7,5 und 5 vor der Pinreihe, Front 12,5 vor der Pinreihe.
 # Ursprung = Pin 2 (Mitte). Öffnung zeigt nach +y; Schirmlaschen (an Pin 2 = GND) bei y = +10.
 b = text("Reference", "REF**", 0, -5.0, "F.SilkS") + text("Value", "CUI SDS-50J", 0, 6.5, "F.Fab")
 b += rect(-10.0, -3.3, 10.0, 12.5, "F.Fab", 0.1)
